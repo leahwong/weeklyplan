@@ -181,9 +181,9 @@
     .tl-time { font-size: 11px; font-weight: 700; line-height: 1.2; }
     .tl-label { font-size: 10px; color: var(--muted); margin-top: 2px; text-align: center; }
 
-    /* Anchor Buttons */
+    /* Dynamic Anchor Buttons */
     .anchor-btn-row {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; margin-bottom: 10px;
     }
     .anchor-tap-btn {
       padding: 10px 6px; border-radius: 14px; font-size: 13px; font-weight: 700;
@@ -191,9 +191,6 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     }
     .anchor-tap-btn:active { transform: scale(0.97); }
-    .anchor-tap-btn.out { border-color: #DFCFA0; background: var(--habit-bg); }
-    .anchor-tap-btn.bath { border-color: #CFC6D8; background: var(--self-bg); }
-    .anchor-tap-btn.sleep { border-color: #C4D1BC; background: var(--sport-bg); }
     .anchor-tap-sub { font-size: 10px; font-weight: 500; color: var(--muted); }
 
     /* Collapsible */
@@ -205,17 +202,7 @@
     .collapse-body { display: none; margin-top: 8px; }
     .collapse-body.open { display: block; }
 
-    /* Spacious Scrollable 8-Column Grid (Gives square, airy tiles on mobile!) */
-    .weekly-grid-scroll {
-      overflow-x: hidden;
-      padding: 0;
-    }
-
-    .weekly-grid-inner {
-      width: 100%;
-      min-width: 0;
-    }
-
+    /* Fit-to-width 8-Column Grid */
     .grid-8 {
       display: grid; grid-template-columns: 42px repeat(7, minmax(0, 1fr));
       gap: 3px; align-items: stretch;
@@ -275,22 +262,20 @@
     }
     .cell-check.done { background: var(--active); border-color: var(--active); color: #FCFAF6; }
 
-    /* Habit Strip (Clean empty circles + tick when done, fit to width) */
+    /* Habit Strip */
     .habit-strip-row {
       display: grid; grid-template-columns: 42px 1fr;
       gap: 3px; align-items: center; margin-bottom: 5px;
     }
     .habit-strip {
       display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 3px; align-items: center; padding: 6px 2px;
-      border-radius: 11px;
+      gap: 3px; align-items: center; padding: 6px 2px; border-radius: 11px;
     }
     .habit-circle-btn {
       width: 24px; height: 24px; margin: 0 auto; border-radius: 999px;
       border: 1.5px solid rgba(58,53,50,0.24); background: rgba(255,255,255,0.55);
       display: flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 800; color: transparent;
-      transition: all 0.15s;
+      font-size: 11px; font-weight: 800; color: transparent; transition: all 0.15s;
     }
     .habit-circle-btn.done {
       background: var(--craft); border-color: var(--craft); color: #FCFAF6;
@@ -321,7 +306,7 @@
     .prog-track { height: 10px; border-radius: 999px; background: var(--bg); overflow: hidden; border: 1px solid #ECE7DF; }
     .prog-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
 
-    /* Monthly Calendar (Circles) */
+    /* Monthly Calendar */
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .cal-head { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
     .cal-day-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
@@ -352,23 +337,15 @@
     .legend-left { display: flex; align-items: center; gap: 8px; font-weight: 600; }
     .legend-swatch { width: 10px; height: 10px; border-radius: 999px; flex-shrink: 0; }
 
-    /* Compact 1-Row KPI Summary Cards */
+    /* Compact 1-Row KPI Cards */
     .anchor-cards-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
     }
     .anchor-stat-box {
-      border-radius: 12px;
-      padding: 9px 6px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      text-align: center;
+      border-radius: 12px; padding: 9px 6px; background: var(--bg);
+      border: 1px solid var(--border); text-align: center;
     }
-    .anchor-stat-title {
-      font-size: 11px; color: var(--muted); font-weight: 600;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .anchor-stat-title { font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .anchor-stat-val { font-size: 16px; font-weight: 800; margin: 2px 0 0; line-height: 1.2; }
     .anchor-stat-sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
 
@@ -381,11 +358,10 @@
       white-space: nowrap;
     }
     .detail-table td {
-      text-align: center; padding: 6px 2px; border-bottom: 1px solid #EFEAE2;
-      vertical-align: middle;
+      text-align: center; padding: 6px 2px; border-bottom: 1px solid #EFEAE2; vertical-align: middle;
     }
     .detail-table th:first-child, .detail-table td:first-child {
-      text-align: left; padding-left: 6px; font-weight: 700; white-space: nowrap; width: 42px;
+      text-align: left; padding-left: 6px; font-weight: 700; white-space: nowrap; width: 34px;
     }
     .detail-table.eq-cols th:first-child, .detail-table.eq-cols td:first-child { width: 52px; }
     .text-met { color: var(--met); font-weight: 700; }
@@ -394,9 +370,9 @@
     .text-holiday { color: var(--miss); font-weight: 700; }
 
     .m-badge {
-      border-radius: 7px; padding: 4px 3px; line-height: 1.15;
+      border-radius: 7px; padding: 4px 2px; line-height: 1.15;
       white-space: nowrap; display: inline-flex; flex-direction: column;
-      align-items: center; justify-content: center; min-width: 38px; width: 100%;
+      align-items: center; justify-content: center; width: 100%;
     }
     .m-val { font-size: 10px; font-weight: 700; }
     .m-pct { font-size: 8.5px; font-weight: 600; opacity: 0.85; margin-top: 1px; }
@@ -406,6 +382,22 @@
     .badge-empty { background: var(--rest-bg); color: var(--muted); }
     .badge-total { background: #EFECE5; color: var(--text); border: 1px solid var(--border); }
 
+    /* Summary Pill Column */
+    .sum-cell { text-align: right !important; padding-right: 4px !important; width: 82px; }
+    .sum-pill-top { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+    .sum-bar { width: 46px; height: 7px; border-radius: 999px; background: #E5DFD5; overflow: hidden; flex-shrink: 0; }
+    .sum-bar-fill { height: 100%; border-radius: 999px; }
+    .sum-pct { font-size: 10px; font-weight: 700; min-width: 24px; text-align: right; }
+    .sum-dur { font-size: 9px; font-weight: 400; color: var(--muted); text-align: right; margin-top: 1px; }
+
+    /* Threshold Scale Bar (Matrix BG colors) */
+    .scale-bar-wrap { display: flex; flex-direction: column; align-items: flex-end; margin-bottom: 8px; }
+    .scale-bar { display: flex; width: 132px; height: 8px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .scale-seg-red { background: var(--miss-bg); }
+    .scale-seg-yellow { background: var(--warn-bg); }
+    .scale-seg-green { background: var(--met-bg); }
+    .scale-labels { display: flex; justify-content: space-between; width: 132px; font-size: 9px; color: var(--muted); margin-top: 2px; }
+
     /* Hero KPI Total Card */
     .hero-kpi-card {
       display: flex; flex-direction: column; gap: 10px;
@@ -413,15 +405,14 @@
       border: 1px solid var(--border); margin-bottom: 14px;
       box-shadow: 0 2px 10px rgba(58, 53, 50, 0.03);
     }
-    .hero-kpi-top {
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-    }
-    .hero-kpi-right {
-      display: flex; align-items: baseline; gap: 10px; flex-shrink: 0;
-    }
+    .hero-kpi-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .hero-kpi-right { display: flex; align-items: baseline; gap: 10px; flex-shrink: 0; }
     .hero-kpi-title { font-size: 16px; font-weight: 800; color: var(--text); padding-bottom: 2px; }
     .hero-kpi-pct { font-size: 32px; font-weight: 800; line-height: 1; }
     .hero-kpi-sub { font-size: 15px; font-weight: 500; line-height: 1; color: var(--muted); }
+    .hero-kpi-bar { height: 8px; border-radius: 999px; background: #EDE8DF; overflow: hidden; }
+    .hero-kpi-fill { height: 100%; border-radius: 999px; opacity: 0.85; transition: width 0.35s ease; }
+
     .cal-legend {
       display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start;
       margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);
@@ -429,14 +420,12 @@
     }
     .cal-legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
 
-    /* Filter Pills & Toggle Switch */
     .cal-toolbar {
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
     }
     .filter-row {
-      display: flex; align-items: center; gap: 6px; overflow-x: auto;
-      scrollbar-width: none; padding: 2px 0;
+      display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0;
     }
     .filter-row::-webkit-scrollbar { display: none; }
     .filter-pill {
@@ -444,9 +433,8 @@
       background: var(--bg); border: 1px solid var(--border); color: var(--muted);
       white-space: nowrap; flex-shrink: 0; transition: all 0.15s;
     }
-    .filter-pill.active {
-      background: var(--active); border-color: var(--active); color: #FCFAF6;
-    }
+    .filter-pill.active { background: var(--active); border-color: var(--active); color: #FCFAF6; }
+
     .seg-tabs, .seg-tabs-2 {
       display: inline-grid; gap: 3px; background: #ECE7DE; padding: 3px;
       border-radius: 10px; border: 1px solid var(--border); flex-shrink: 0;
@@ -454,35 +442,9 @@
     .seg-tabs { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 12px; }
     .seg-tabs-2 { grid-template-columns: repeat(2, auto); }
     .seg-btn {
-      padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
-      color: var(--muted); white-space: nowrap; transition: all 0.15s;
+      padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--muted);
     }
-    .seg-btn.active {
-      background: var(--active); color: #FCFAF6; box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-    }
-
-    /* Threshold Scale Bar */
-    .scale-legend-wrap { display: flex; justify-content: flex-end; margin-bottom: 8px; }
-    .scale-bar-box { width: 100%; max-width: 112px; }
-    .scale-bar {
-      position: relative; height: 8px; border-radius: 999px; overflow: hidden;
-      display: flex; border: 1px solid var(--border);
-    }
-    .scale-seg-red { background: var(--miss-bg); height: 100%; }
-    .scale-seg-yellow { background: var(--warn-bg); height: 100%; }
-    .scale-seg-green { background: var(--met-bg); height: 100%; }
-    .scale-ticks { position: relative; height: 13px; font-size: 9px; font-weight: 700; color: var(--muted); margin-top: 2px; }
-    .scale-tick-label { position: absolute; transform: translateX(-50%); top: 0; }
-    .scale-divider { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--card); z-index: 2; }
-
-    /* Compact Right-Aligned Pill Total Column */
-    .mini-total-col { width: 68px; text-align: right !important; padding-right: 4px !important; }
-    .mini-total-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-    .mini-total-row { display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
-    .mini-total-pill { width: 34px; height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; flex-shrink: 0; }
-    .mini-total-fill { height: 100%; border-radius: 999px; }
-    .mini-total-pct { font-size: 9.5px; font-weight: 700; text-align: right; white-space: nowrap; }
-    .mini-total-sub { font-size: 8.5px; color: var(--muted); font-weight: 400; text-align: right; white-space: nowrap; }
+    .seg-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
 
     /* Library */
     .lib-item {
@@ -490,64 +452,107 @@
       padding: 10px 12px; background: var(--bg); border: 1px solid var(--border);
       border-radius: 14px; margin-bottom: 8px;
     }
-    .lib-item-main { min-width: 0; flex: 1; cursor: pointer; }
-    .lib-item-title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lib-item-main { flex: 1; min-width: 0; cursor: pointer; }
+    .lib-item-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lib-item-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .status-toggle-btn {
-      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--card); color: var(--muted); white-space: nowrap;
-    }
-    .status-toggle-btn.active { background: var(--sport-bg); color: var(--sport); border-color: var(--sport); }
 
-    /* Forms & Buttons */
+    /* Balanced Settings Tables (Responsive Mobile + Desktop) */
+    .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-grid-3 > .span-mobile-2 { grid-column: 1 / -1; }
+    @media (min-width: 640px) {
+      .form-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .form-grid-3 > .span-mobile-2 { grid-column: auto; }
+    }
+
+    .setting-col-head {
+      display: grid; gap: 8px; padding: 0 10px 6px;
+      font-size: 11px; font-weight: 700; color: var(--muted);
+    }
+    .setting-col-head > span:not(:first-child) { text-align: center; }
+    .setting-row {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px; margin-bottom: 8px;
+    }
+    .setting-row-grid {
+      display: grid; grid-template-columns: 1fr 48px 64px 36px; gap: 8px; align-items: center;
+    }
+    .setting-row-tl {
+      display: grid; grid-template-columns: 1fr 92px 48px 36px; gap: 8px; align-items: center;
+    }
+    .setting-row-sport {
+      display: grid; grid-template-columns: 1fr 72px 36px; gap: 8px; align-items: center;
+    }
+    .setting-col-anchor {
+      display: grid; grid-template-columns: 1fr 88px 58px 44px 36px; gap: 8px;
+      padding: 0 10px 6px; font-size: 11px; font-weight: 700; color: var(--muted);
+    }
+    .setting-col-anchor > span:not(:first-child) { text-align: center; }
+    .anchor-cfg-top {
+      display: grid; grid-template-columns: 1fr 88px 58px 44px 36px; gap: 8px; align-items: center;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .setting-row-grid { grid-template-columns: 2fr 1fr 1fr 44px; gap: 12px; }
+      .setting-row-tl { grid-template-columns: 2fr 1.3fr 0.8fr 44px; gap: 12px; }
+      .setting-row-sport { grid-template-columns: 2fr 1fr 44px; gap: 12px; }
+      .setting-col-anchor, .anchor-cfg-top { grid-template-columns: 1.6fr 1.2fr 0.9fr 0.8fr 44px; gap: 12px; }
+    }
+
+    .input, .select {
+      width: 100%; height: 36px; padding: 0 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: #FFFFFF; font-size: 13px; outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--active); }
+    input[type="color"] {
+      width: 100%; height: 36px; border: 1px solid var(--border);
+      border-radius: 10px; padding: 2px; background: #fff; cursor: pointer;
+    }
+    .del-icon-btn {
+      width: 34px; height: 34px; margin: 0 auto; border-radius: 999px;
+      background: var(--miss-bg); color: var(--miss); border: 1px solid #E5C8C6;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+    }
+
+    /* Anchor Customization Card in Settings */
+    .anchor-cfg-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px; margin-bottom: 10px;
+    }
+    .anchor-cfg-days {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap;
+    }
+    .wd-toggle-group { display: flex; gap: 4px; }
+    .wd-toggle-btn {
+      width: 26px; height: 26px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: #FFFFFF; border: 1px solid var(--border); color: var(--muted);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .wd-toggle-btn.active {
+      background: var(--active); border-color: var(--active); color: #FCFAF6;
+    }
+    .tl-quick-chip {
+      font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: #FFFFFF; color: var(--muted);
+    }
+    .tl-quick-chip.active { background: var(--sport-bg); border-color: var(--sport); color: var(--sport); }
+
     .btn {
+      padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
     }
     .btn-primary { background: var(--active); color: #FCFAF6; }
     .btn-soft { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: var(--miss-bg); color: var(--miss); border: 1px solid #DFBDBC; }
+    .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 999px; }
 
-    .form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
-    .form-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; min-width: 0; }
-    .form-field label { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .input, .select {
-      width: 100%; min-width: 0; height: 36px; padding: 0 10px; border-radius: 10px;
-      border: 1px solid var(--border); background: #FFFFFF; font-size: 13px; outline: none;
-    }
-    .input:focus, .select:focus { border-color: var(--sport); }
-
-    /* Settings Table Rows */
-    .set-row-focus, .set-head-focus {
-      display: grid; grid-template-columns: minmax(0, 1fr) 42px 68px 30px;
-      gap: 6px; align-items: center;
-    }
-    .set-row-sport, .set-head-sport {
-      display: grid; grid-template-columns: minmax(0, 1fr) 80px 30px;
-      gap: 6px; align-items: center;
-    }
-    .set-row-tl, .set-head-tl {
-      display: grid; grid-template-columns: minmax(76px, 88px) minmax(0, 1fr) 40px 28px;
-      gap: 6px; align-items: center;
-    }
-    .set-head-bar { padding: 0 8px 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
-    .set-row-card {
-      padding: 8px; border: 1px solid var(--border); border-radius: 12px;
-      background: var(--bg); margin-bottom: 6px;
-    }
-    .color-picker {
-      width: 100%; height: 36px; border: 1px solid var(--border);
-      border-radius: 8px; padding: 2px; background: #fff; cursor: pointer; display: block;
-    }
-    .del-circle-btn {
-      padding: 0; width: 28px; height: 28px; border-radius: 999px;
-      background: var(--miss-bg); color: var(--miss); border: 1px solid #DFBDBC;
-      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .form-field label { font-size: 11px; font-weight: 700; color: var(--muted); }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(58,53,50,0.35);
+      position: fixed; inset: 0; background: rgba(58, 53, 50, 0.35);
       backdrop-filter: blur(2px); z-index: 60; display: none;
       align-items: flex-end; justify-content: center;
     }
@@ -563,8 +568,8 @@
     .modal-title { font-size: 16px; font-weight: 800; margin: 0; }
     .modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; }
     .icon-edit-btn {
-      width: 26px; height: 26px; border-radius: 8px; background: var(--bg); color: var(--muted);
-      font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 999px; background: var(--bg);
+      color: var(--muted); font-size: 14px; display: inline-flex; align-items: center; justify-content: center;
     }
 
     /* Toast */
@@ -575,8 +580,6 @@
       transition: all 0.25s ease; z-index: 80; box-shadow: 0 4px 16px rgba(0,0,0,0.15); white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .hint-line { font-size: 11px; color: var(--muted); margin: 0 0 8px; }
   </style>
 </head>
 <body>
@@ -586,19 +589,19 @@
     <div class="top-nav-inner">
       <div class="brand">
         <span class="brand-dot"></span>
-        <span id="navBrandTitle">週計畫</span>
+        <span id="brandTitle">週計畫</span>
       </div>
       <nav class="nav-pills" id="desktopNav"></nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Page 1: Weekly Plan -->
+    <!-- Page 1: Weekly -->
     <section id="page-weekly" class="page active">
       <div class="hero-header">
         <div>
-          <h1 class="hero-title" id="heroTitle">週計畫</h1>
-          <p class="hero-subtitle" id="heroSubtitle">把心放在此刻，認真對待眼前每一件小事 - 松浦彌太郎</p>
+          <h1 class="hero-title" id="weeklyHeroTitle">週計畫</h1>
+          <p class="hero-subtitle" id="weeklyHeroSub">把心放在此刻，認真對待眼前每一件小事 - 松浦彌太郎</p>
         </div>
         <div class="switcher">
           <button class="switcher-btn" onclick="shiftWeek(-1)">‹</button>
@@ -607,43 +610,37 @@
         </div>
       </div>
 
-      <p class="hint-line" id="autoCopyHint"></p>
-
+      <!-- Timeline + Dynamic Anchor Tap Buttons -->
       <div class="card">
         <div class="card-title-row">
-          <h2 class="card-title" id="timelineHeading">上班日的一天</h2>
+          <h2 class="card-title" id="timelineCardTitle">上班日的一天</h2>
           <span class="small muted" id="todayDateText"></span>
         </div>
         <div class="timeline-track" id="timelineTrack"></div>
-
-        <p class="hint-line" id="anchorBtnHint"></p>
         <div class="anchor-btn-row" id="anchorBtnRow"></div>
 
-        <div class="collapse-head" onclick="toggleTimeLog()">
-          <span id="timeLogTitle">本週作息</span>
-          <span id="timeLogArrow">收起 ▴</span>
+        <div class="collapse-head" onclick="toggleCollapse('weeklyAnchorCollapse', this)">
+          <span id="weeklyAnchorTitle">本週作息</span>
+          <span class="small muted">收起 ▴</span>
         </div>
-        <div class="collapse-body open" id="weeklyTimeTableBody">
-          <div class="weekly-grid-scroll">
-            <div class="weekly-grid-inner" id="weeklyTimeTable"></div>
-          </div>
+        <div class="collapse-body open" id="weeklyAnchorCollapse">
+          <div id="weeklyAnchorGrid"></div>
         </div>
       </div>
 
-      <div class="card" style="padding: 12px 10px;">
-        <p class="hint-line" id="statusReminderHint" style="padding: 0 4px;"></p>
-        <div class="weekly-grid-scroll">
-          <div class="weekly-grid-inner" id="weeklyGrid"></div>
-        </div>
+      <!-- 7-Day Grid -->
+      <div class="card" style="padding: 12px 6px;">
+        <div id="weeklyGrid"></div>
       </div>
 
+      <!-- Weekly Progress Bars -->
       <div class="progress-grid">
         <div class="card" style="margin-bottom:0;">
-          <h2 class="card-title" id="weeklyMinHeading" style="margin-bottom:12px;">重點投入</h2>
+          <h2 class="card-title" id="weeklyMinTitle" style="margin-bottom:12px;">重點投入</h2>
           <div id="weeklyMinBars"></div>
         </div>
         <div class="card" style="margin-bottom:0;">
-          <h2 class="card-title" id="weeklyCountHeading" style="margin-bottom:12px;">習慣次數</h2>
+          <h2 class="card-title" id="weeklyCountTitle" style="margin-bottom:12px;">習慣次數</h2>
           <div id="weeklyCountBars"></div>
         </div>
       </div>
@@ -663,68 +660,63 @@
         </div>
       </div>
 
-      <div class="hero-kpi-card" id="monthlyHeroKpi"></div>
+      <div id="monthlyHeroKpi"></div>
 
+      <!-- Calendar Card -->
       <div class="card">
-        <div class="card-title-row">
-          <h2 class="card-title" id="calTitle">打卡月曆</h2>
-          <span class="small muted" id="calFilterHint"></span>
-        </div>
         <div class="cal-toolbar">
-          <div class="filter-row" id="monthDomainFilters"></div>
-          <div class="seg-tabs-2" id="calModeTabs">
-            <button class="seg-btn active" onclick="setCalMode('area')" id="calModeArea">分類</button>
-            <button class="seg-btn" onclick="setCalMode('habit')" id="calModeHabit">習慣</button>
+          <h2 class="card-title" id="calCardTitle">打卡月曆</h2>
+          <div class="seg-tabs-2">
+            <button class="seg-btn active" id="calModeArea" onclick="setCalMode('area')">分類</button>
+            <button class="seg-btn" id="calModeHabit" onclick="setCalMode('habit')">習慣</button>
           </div>
         </div>
+        <div class="filter-row" id="monthFilterRow"></div>
         <div class="cal-grid" id="monthlyCalendar"></div>
-        <div class="cal-legend" id="monthlyCalLegend"></div>
+        <div class="cal-legend" id="calLegend"></div>
       </div>
 
+      <!-- Donut + Weekly Progress Matrix -->
       <div class="card">
-        <h2 class="card-title" id="donutTitle" style="margin-bottom:14px;">時間分配</h2>
+        <h2 class="card-title" id="donutCardTitle" style="margin-bottom:12px;">本月時間分配</h2>
         <div class="donut-layout">
           <div class="donut-wrap" id="donutWrap"></div>
           <div class="donut-legend" id="donutLegend"></div>
         </div>
-        <div class="collapse-head" style="margin-top:14px;" onclick="toggleMonthlyCollapse('weeklyMatrixCollapse','weeklyMatrixArrow')">
-          <span id="weeklyProgTitle">每週進度明細</span>
-          <span id="weeklyMatrixArrow">展開 ▾</span>
+
+        <div class="collapse-head" onclick="toggleCollapse('weeklyMatrixCollapse', this)" style="margin-top:14px;">
+          <span id="weeklyMatrixTitle">每週進度明細</span>
+          <span class="small muted">收起 ▴</span>
         </div>
-        <div class="collapse-body" id="weeklyMatrixCollapse">
-          <div class="scale-legend-wrap" id="weeklyProgHint"></div>
-          <div style="overflow-x:auto;">
-            <div id="monthlyWeeklyProgTable"></div>
-          </div>
+        <div class="collapse-body open" id="weeklyMatrixCollapse">
+          <div id="scaleBarWrap"></div>
+          <div id="weeklyMatrixWrap"></div>
         </div>
       </div>
 
+      <!-- Habit Monthly Summary -->
       <div class="card">
-        <div class="card-title-row">
-          <h2 class="card-title" id="habitSumTitle">微習慣總結</h2>
+        <h2 class="card-title" id="habitSumTitle" style="margin-bottom:10px;">微習慣總結</h2>
+        <div class="anchor-cards-3" id="monthlyHabitSummary"></div>
+        <div class="collapse-head" onclick="toggleCollapse('habitMatrixCollapse', this)">
+          <span id="habitMatrixTitle">每週明細</span>
+          <span class="small muted">展開 ▾</span>
         </div>
-        <div class="anchor-cards-3" id="monthlyHabitKpi"></div>
-        <div class="collapse-head" onclick="toggleMonthlyCollapse('habitWeeklyCollapse','habitWeeklyArrow')">
-          <span id="habitWeeklyLabel">每週明細</span>
-          <span id="habitWeeklyArrow">展開 ▾</span>
-        </div>
-        <div class="collapse-body" id="habitWeeklyCollapse">
-          <div id="monthlyHabitWeeklyTable" style="overflow-x:auto;"></div>
+        <div class="collapse-body" id="habitMatrixCollapse">
+          <div id="habitMatrixWrap"></div>
         </div>
       </div>
 
+      <!-- Anchor Monthly Summary -->
       <div class="card">
-        <div class="card-title-row">
-          <h2 class="card-title" id="anchorSumTitle">作息總結</h2>
-          <span class="small muted" id="anchorExemptHint"></span>
-        </div>
+        <h2 class="card-title" id="anchorSumTitle" style="margin-bottom:10px;">作息總結</h2>
         <div class="anchor-cards-3" id="monthlyAnchorSummary"></div>
-        <div class="collapse-head" onclick="toggleMonthlyCollapse('anchorWeeklyCollapse','anchorWeeklyArrow')">
-          <span id="anchorWeeklyLabel">每週明細</span>
-          <span id="anchorWeeklyArrow">展開 ▾</span>
+        <div class="collapse-head" onclick="toggleCollapse('anchorMatrixCollapse', this)">
+          <span id="anchorMatrixTitle">每週明細</span>
+          <span class="small muted">展開 ▾</span>
         </div>
-        <div class="collapse-body" id="anchorWeeklyCollapse">
-          <div id="monthlyAnchorWeeklyTable" style="overflow-x:auto;"></div>
+        <div class="collapse-body" id="anchorMatrixCollapse">
+          <div id="anchorMatrixWrap"></div>
         </div>
       </div>
     </section>
@@ -742,11 +734,12 @@
           <button class="switcher-btn" onclick="shiftMonth(1)">›</button>
         </div>
       </div>
+
       <div class="card">
         <div class="seg-tabs" id="detailSegTabs">
-          <button class="seg-btn active" onclick="setDetailTab('habits')" id="detTabHabits">習慣</button>
-          <button class="seg-btn" onclick="setDetailTab('anchors')" id="detTabAnchors">作息</button>
-          <button class="seg-btn" onclick="setDetailTab('activities')" id="detTabArea">運動與領域</button>
+          <button class="seg-btn active" id="dTabHabits" onclick="setDetailTab('habits')">習慣</button>
+          <button class="seg-btn" id="dTabAnchors" onclick="setDetailTab('anchors')">作息</button>
+          <button class="seg-btn" id="dTabActivities" onclick="setDetailTab('activities')">類別</button>
         </div>
         <div id="detailTableWrap"></div>
       </div>
@@ -757,9 +750,9 @@
       <div class="hero-header">
         <div>
           <h1 class="hero-title" id="libHeroTitle">分類項目</h1>
-          <p class="hero-subtitle" id="libHeroSub">預設只顯示進行中，減輕視覺負擔</p>
+          <p class="hero-subtitle" id="libHeroSub">收集想學嘅內容，每次只放 2–3 個進行中</p>
         </div>
-        <button class="btn btn-primary" onclick="openLibraryModal()" id="libAddBtn">＋ 新增項目</button>
+        <button class="btn btn-primary" id="libAddBtn" onclick="openLibraryModal()">＋ 新增項目</button>
       </div>
       <div class="filter-row" id="libFilterRow"></div>
       <div id="libraryContainer"></div>
@@ -770,210 +763,328 @@
       <div class="hero-header">
         <div>
           <h1 class="hero-title" id="setHeroTitle">設定</h1>
-          <p class="hero-subtitle" id="setHeroSub">所有變更會即時自動儲存於本機</p>
+          <p class="hero-subtitle" id="setHeroSub">所有修改會自動儲存於本機</p>
         </div>
       </div>
 
+      <!-- General (3 columns in 1 row on desktop) -->
       <div class="card">
-        <h2 class="card-title" id="setLangHeading" style="margin-bottom:10px;">一般設定</h2>
-        <div class="form-grid">
-          <div class="form-field">
-            <label id="setLangLabel">語言</label>
-            <select id="langSelect" class="select" onchange="changeLanguage(this.value)">
+        <h2 class="card-title" id="setGeneralTitle" style="margin-bottom:12px;">一般設定</h2>
+        <div class="form-grid-3">
+          <div class="form-field" style="margin-bottom:0;">
+            <label id="setLangLabel">介面語言</label>
+            <select id="setLangSelect" class="select" onchange="changeLang(this.value)">
               <option value="zh">繁體中文</option>
               <option value="en">English</option>
             </select>
           </div>
-          <div class="form-field">
+          <div class="form-field" style="margin-bottom:0;">
             <label id="setSportSlotsLabel">每日運動欄數量</label>
-            <select id="sportSlotsSelect" class="select" onchange="state.settings.sportSlots=Number(this.value);saveState();renderWeekly();">
-              <option value="0">0</option>
+            <select id="setSportSlots" class="select" onchange="updateSportSlots(this.value)">
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
             </select>
           </div>
-        </div>
-        <div class="form-field" style="margin-top:4px;margin-bottom:0;">
-          <label id="setStartDateLabel">開始紀錄日期</label>
-          <input type="date" id="startDateInput" class="input" onchange="state.settings.startDate=this.value;saveState();if(state.activePage==='monthly')renderMonthly();" />
+          <div class="form-field span-mobile-2" style="margin-bottom:0;">
+            <label id="setStartDateLabel">開始紀錄日期</label>
+            <input type="date" id="setStartDate" class="input" onchange="updateStartDate(this.value)" />
+          </div>
         </div>
       </div>
 
+      <!-- Progress Color Scale -->
       <div class="card">
-        <h2 class="card-title" id="setThresholdHeading" style="margin-bottom:10px;">達標顏色標準（%）</h2>
-        <div class="form-grid" id="thresholdForm"></div>
+        <h2 class="card-title" id="setThresholdTitle" style="margin-bottom:12px;">達標顏色標準（%）</h2>
+        <div id="thresholdForm"></div>
       </div>
 
+      <!-- Manage Focus Categories -->
       <div class="card">
         <div class="card-title-row">
-          <h2 class="card-title" id="setFocusHeading">管理今日重點分類</h2>
-          <button class="btn btn-soft" id="btnAddFocus" style="padding:5px 10px;font-size:12px;" onclick="addFocusDomain()">＋ 新增分類</button>
+          <h2 class="card-title" id="setFocusTitle">管理今日重點分類</h2>
+          <button class="btn btn-soft btn-sm" id="addFocusBtn" onclick="addFocusDef()">＋ 新增分類</button>
         </div>
         <div id="manageFocusList"></div>
       </div>
 
+      <!-- Manage Habits -->
       <div class="card">
         <div class="card-title-row">
-          <h2 class="card-title" id="setHabitHeading">管理微習慣分類</h2>
-          <button class="btn btn-soft" id="btnAddHabit" style="padding:5px 10px;font-size:12px;" onclick="addHabitDef()">＋ 新增習慣</button>
+          <h2 class="card-title" id="setHabitTitle">管理微習慣分類</h2>
+          <button class="btn btn-soft btn-sm" id="addHabitBtn" onclick="addHabitDef()">＋ 新增習慣</button>
         </div>
         <div id="manageHabitList"></div>
       </div>
 
+      <!-- Manage Sports -->
       <div class="card">
         <div class="card-title-row">
-          <h2 class="card-title" id="setSportHeading">管理運動分類</h2>
-          <button class="btn btn-soft" id="btnAddSport" style="padding:5px 10px;font-size:12px;" onclick="addSportDef()">＋ 新增運動</button>
+          <h2 class="card-title" id="setSportTitle">管理運動分類</h2>
+          <button class="btn btn-soft btn-sm" id="addSportBtn" onclick="addSportDef()">＋ 新增運動</button>
         </div>
         <div id="manageSportList"></div>
       </div>
 
+      <!-- Manage Timeline -->
       <div class="card">
         <div class="card-title-row">
-          <h2 class="card-title" id="setTimelineHeading">管理「上班日的一天」時間線</h2>
-          <button class="btn btn-soft" id="btnAddNode" style="padding:5px 10px;font-size:12px;" onclick="addTimelineNode()">＋ 新增節點</button>
+          <h2 class="card-title" id="setTimelineTitle">管理「上班日的一天」時間線</h2>
+          <button class="btn btn-soft btn-sm" id="addTlBtn" onclick="addTimelineNode()">＋ 新增節點</button>
         </div>
         <div id="manageTimelineList"></div>
       </div>
 
+      <!-- Customizable Log Time / Anchors -->
       <div class="card">
-        <h2 class="card-title" id="setAnchorHeading" style="margin-bottom:10px;">作息目標時間</h2>
-        <div class="form-grid" id="anchorTargetsForm"></div>
+        <div class="card-title-row">
+          <h2 class="card-title" id="setAnchorTitle">自訂作息追蹤（打卡時間）</h2>
+          <button class="btn btn-soft btn-sm" id="addAnchorBtn" onclick="addAnchorDef()">＋ 新增追蹤</button>
+        </div>
+        <div class="small muted" id="setAnchorHint" style="margin-bottom:8px;">可從上方時間線一鍵加入或取消，並自由設定每個項目要追蹤嘅星期幾與每週目標。</div>
+        <div id="tlQuickPickRow" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+        <div id="manageAnchorsList"></div>
       </div>
 
+      <!-- Google Sheets Sync -->
       <div class="card">
-        <h2 class="card-title" id="setSyncHeading" style="margin-bottom:10px;">Google Sheets 雲端同步</h2>
+        <h2 class="card-title" id="setSyncTitle" style="margin-bottom:6px;">Google Sheets 雲端同步</h2>
+        <div class="small muted" id="setSyncHint" style="margin-bottom:10px;">貼上 Apps Script Web App URL 與金鑰，之後改動資料會自動上傳；開返網頁會自動拉取。</div>
         <div class="form-field">
-          <label id="setSyncUrlLabel">Apps Script 網址</label>
-          <input type="text" id="syncUrlInput" class="input" placeholder="https://script.google.com/macros/s/..." />
+          <label id="setSyncUrlLabel">Web App 網址（/exec 結尾）</label>
+          <input type="text" id="syncUrlInput" class="input" placeholder="https://script.google.com/macros/s/.../exec" />
         </div>
         <div class="form-field">
-          <label id="setSyncKeyLabel">同步金鑰（選填）</label>
-          <input type="password" id="syncKeyInput" class="input" placeholder="Secret Key" />
+          <label id="setSyncKeyLabel">同步金鑰（Secret Key）</label>
+          <input type="text" id="syncKeyInput" class="input" placeholder="MY_SECRET_KEY" />
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
-          <button class="btn btn-primary" id="btnSyncSave" onclick="saveSyncConfig()">儲存並拉取同步</button>
-          <button class="btn btn-soft" id="btnSyncPull" onclick="pullFromCloud()">立即拉取</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title" id="setBackupHeading" style="margin-bottom:10px;">資料備份與還原</h2>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button class="btn btn-primary" onclick="exportData()" id="btnExport">匯出 JSON 備份</button>
-          <button class="btn btn-soft" onclick="document.getElementById('importFile').click()" id="btnImport">匯入 JSON 備份</button>
+          <button class="btn btn-primary" id="savePullBtn" onclick="saveAndPullSync()">儲存並拉取同步</button>
+          <button class="btn btn-soft" id="pullNowBtn" onclick="pullFromCloud(true)">立即拉取</button>
+          <button class="btn btn-soft" id="pushNowBtn" onclick="pushToCloud(true)">立即上傳</button>
+        </div>
+      </div>
+
+      <!-- Backup -->
+      <div class="card">
+        <h2 class="card-title" id="setBackupTitle" style="margin-bottom:10px;">資料備份與還原</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-soft" id="exportBtn" onclick="exportData()">匯出 JSON 備份</button>
+          <button class="btn btn-soft" id="importBtn" onclick="document.getElementById('importFile').click()">匯入 JSON 備份</button>
           <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
-          <button class="btn btn-danger" onclick="confirmResetData()" id="btnReset">重設示範資料</button>
+          <button class="btn btn-danger" id="resetBtn" onclick="confirmResetData()">重設示範資料</button>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Mobile Bottom Nav -->
   <nav class="bottom-nav" id="mobileNav"></nav>
 
+  <!-- Modal -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-sheet" id="modalSheet"></div>
   </div>
 
+  <!-- Toast -->
   <div class="toast" id="toast"></div>
 
   <script>
     const STORAGE_KEY = 'slow_living_space_v2';
-    const SYNC_CONFIG_KEY = 'slow_living_sync_config';
+    const SYNC_STORAGE_KEY = 'slow_living_sync_cfg_v1';
 
     const I18N = {
       zh: {
+        brand: '週計畫',
         nav: { weekly: '每週計畫', monthly: '月度總結', details: '每日明細', library: '分類項目', settings: '設定' },
-        title: '週計畫',
-        quote: '把心放在此刻，認真對待眼前每一件小事 - 松浦彌太郎',
-        autoCopyHint: '開啟新週次時，會自動沿用上週嘅日程安排（可隨時微調）',
-        timelineHeading: '上班日的一天',
-        anchorBtnHint: '點擊按鈕記錄當前時間，或點擊下方表格直接編輯',
-        statusReminder: '點擊日期下方標籤切換「上班 / WFH / 休假」· 手機可左右滑動檢視整週',
-        timeLog: '本週作息',
-        expand: '展開 ▾',
-        collapse: '收起 ▴',
-        out: '出門', bath: '洗澡', sleep: '睡覺',
-        todayFocus: '今日重點',
-        sport: '運動',
-        todo: '待辦',
-        weeklyMin: '重點投入',
-        weeklyCount: '習慣次數',
-        weekdays: ['一', '二', '三', '四', '五', '六', '日'],
-        status: { work: '上班', wfh: 'WFH', off: '休假' },
-        libStatus: { active: '進行中', waiting: '待開始', archive: '已封存' },
+        weeklySub: '把心放在此刻，認真對待眼前每一件小事 - 松浦彌太郎',
+        timelineTitle: '上班日的一天',
+        weeklyAnchorTitle: '本週作息',
+        weeklyMinTitle: '重點投入',
+        weeklyCountTitle: '習慣次數',
         monthlyTitle: '月度總結',
         monthlySub: '慢慢累積，每一次都有算數',
         calTitle: '打卡月曆',
-        donutTitle: '時間分配',
-        weeklyProg: '每週進度明細',
-        habitSum: '微習慣總結',
-        anchorSum: '作息總結',
-        weeklyDetail: '每週明細',
-        exemptHint: '週末及休假豁免出門',
-        totalHrs: 'h',
+        calArea: '分類',
+        calHabit: '習慣',
+        donutTitle: '本月時間分配',
+        weeklyMatrixTitle: '每週進度明細',
+        habitSumTitle: '微習慣總結',
+        anchorSumTitle: '作息總結',
+        matrixDetail: '每週明細',
+        expand: '展開 ▾',
+        collapse: '收起 ▴',
         detailsTitle: '每日明細',
         detailsSub: '每日詳細紀錄',
-        detHabits: '習慣', detAnchors: '作息', detArea: '運動與領域',
+        dTabHabits: '習慣',
+        dTabAnchors: '作息',
+        dTabActivities: '類別',
         libTitle: '分類項目',
-        libSub: '預設只顯示進行中，減輕視覺負擔',
-        addItem: '＋ 新增項目',
+        libSub: '收集想學嘅內容，每次只放 2–3 個進行中',
+        addBtn: '＋ 新增項目',
         setTitle: '設定',
-        setSub: '所有變更會即時自動儲存於本機',
-        minUnit: 'm', countUnit: '次',
-        all: '全部'
+        setSub: '所有修改會自動儲存於本機',
+        setGeneral: '一般設定',
+        setLang: '介面語言',
+        setSportSlots: '每日運動欄數量',
+        setStartDate: '開始紀錄日期',
+        setThreshold: '達標顏色標準（%）',
+        lowMax: '未達標 < (%)',
+        midMax: '接近達標 < (%)',
+        setFocus: '管理今日重點分類',
+        setHabit: '管理微習慣分類',
+        setSport: '管理運動分類',
+        setTimeline: '管理「上班日的一天」時間線',
+        setAnchor: '自訂作息追蹤（打卡時間）',
+        setAnchorHint: '可從上方時間線一鍵加入或取消，並自由設定每個項目要追蹤嘅星期幾與每週目標。',
+        setSync: 'Google Sheets 雲端同步',
+        setSyncHint: '貼上 Apps Script Web App URL 與金鑰，之後改動資料會自動上傳；開返網頁會自動拉取。',
+        setSyncUrl: 'Web App 網址（/exec 結尾）',
+        setSyncKey: '同步金鑰（Secret Key）',
+        savePull: '儲存並拉取同步',
+        pullNow: '立即拉取',
+        pushNow: '立即上傳',
+        setBackup: '資料備份與還原',
+        exportJson: '匯出 JSON 備份',
+        importJson: '匯入 JSON 備份',
+        resetDemo: '重設示範資料',
+        addCat: '＋ 新增分類',
+        addHabit: '＋ 新增習慣',
+        addSport: '＋ 新增運動',
+        addNode: '＋ 新增節點',
+        addAnchor: '＋ 新增追蹤',
+        colCat: '分類',
+        colHabit: '習慣',
+        colSport: '運動',
+        colColor: '顏色',
+        colMinWk: '分/週',
+        colCntWk: '次/週',
+        colMin: '分鐘',
+        colTime: '時間',
+        colAct: '活動',
+        colLabel: '名稱',
+        colTarget: '目標時間',
+        colWkGoal: '週目標',
+        colDel: '刪除',
+        weekdays: ['一', '二', '三', '四', '五', '六', '日'],
+        workStatus: { work: '上班', wfh: 'WFH', off: '休假' },
+        all: '全部',
+        sport: '運動',
+        focusRow: '重點',
+        todoRow: '待辦',
+        total: '合計',
+        sumCol: '總計',
+        wkCol: '週',
+        dateCol: '日期',
+        totalKpi: '本月總完成度',
+        saved: '已儲存',
+        save: '儲存',
+        cancel: '取消',
+        clear: '清空',
+        del: '刪除',
+        customOpt: '＋ 自訂名稱...',
+        targetTime: '目標',
+        weeklyTgt: '週目標',
+        timesUnit: '次',
+        offMark: '休'
       },
       en: {
+        brand: 'Weekly Plan',
         nav: { weekly: 'Weekly Plan', monthly: 'Monthly Summary', details: 'Daily Details', library: 'Library', settings: 'Settings' },
-        title: 'My Weekly Plan',
-        quote: "You don't need to catch up, you just need to show up. - Ryder Carroll",
-        autoCopyHint: "New weeks automatically copy last week's schedule (editable anytime)",
-        timelineHeading: 'Workday Timeline',
-        anchorBtnHint: 'Tap a button to log current time, or tap any cell below to edit',
-        statusReminder: 'Tap status under each day (Work / WFH / Rest) · Swipe grid on mobile',
-        timeLog: 'Time Log',
+        weeklySub: 'Be present and care for each small thing in front of you.',
+        timelineTitle: 'A Workday Rhythm',
+        weeklyAnchorTitle: 'Weekly Anchors',
+        weeklyMinTitle: 'Focus Minutes',
+        weeklyCountTitle: 'Habit Counts',
+        monthlyTitle: 'Monthly Summary',
+        monthlySub: 'Slowly accumulating, every session counts.',
+        calTitle: 'Calendar',
+        calArea: 'Category',
+        calHabit: 'Habits',
+        donutTitle: 'Time Breakdown',
+        weeklyMatrixTitle: 'Weekly Progress Matrix',
+        habitSumTitle: 'Habit Summary',
+        anchorSumTitle: 'Anchor Summary',
+        matrixDetail: 'Weekly Breakdown',
         expand: 'Expand ▾',
         collapse: 'Collapse ▴',
-        out: 'Leave', bath: 'Bath', sleep: 'Sleep',
-        todayFocus: 'Today Focus',
-        sport: 'Sport',
-        todo: 'To-Do',
-        weeklyMin: 'Time Spent',
-        weeklyCount: 'Habit Tracker',
-        weekdays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
-        status: { work: 'Work', wfh: 'WFH', off: 'Rest' },
-        libStatus: { active: 'Active', waiting: 'Waiting', archive: 'Archive' },
-        monthlyTitle: 'Monthly Summary',
-        monthlySub: 'Small steps, every day counts',
-        calTitle: 'Calendar',
-        donutTitle: 'Time Spent',
-        weeklyProg: 'Weekly Breakdown',
-        habitSum: 'Habit Summary',
-        anchorSum: 'Time Log',
-        weeklyDetail: 'Weekly Breakdown',
-        exemptHint: 'Out time excluded on weekends/off days',
-        totalHrs: 'h',
         detailsTitle: 'Daily Details',
-        detailsSub: 'Daily detail records',
-        detHabits: 'Habits', detAnchors: 'Routine', detArea: 'Area',
+        detailsSub: 'Day-by-day log',
+        dTabHabits: 'Habits',
+        dTabAnchors: 'Anchors',
+        dTabActivities: 'Category',
         libTitle: 'Library',
-        libSub: 'Only showing active items by default',
-        addItem: '+ Add Item',
+        libSub: 'Keep ideas neatly stored, focus on 2–3 active items.',
+        addBtn: '+ Add Item',
         setTitle: 'Settings',
         setSub: 'Auto-saved locally on this device',
-        minUnit: 'm', countUnit: 'x',
-        all: 'All'
+        setGeneral: 'General',
+        setLang: 'Language',
+        setSportSlots: 'Daily Sport Slots',
+        setStartDate: 'Start Record Date',
+        setThreshold: 'Progress Color Scale (%)',
+        lowMax: 'Low < (%)',
+        midMax: 'Mid < (%)',
+        setFocus: 'Manage Focus Categories',
+        setHabit: 'Manage Habits',
+        setSport: 'Manage Sports',
+        setTimeline: 'Manage Workday Timeline',
+        setAnchor: 'Custom Anchor Tracking',
+        setAnchorHint: 'Pick nodes from your timeline or add custom ones, and choose which weekdays & weekly targets apply.',
+        setSync: 'Google Sheets Cloud Sync',
+        setSyncHint: 'Paste your Apps Script Web App URL & Secret Key. Changes auto-upload and auto-pull on focus.',
+        setSyncUrl: 'Web App URL (ends with /exec)',
+        setSyncKey: 'Secret Key',
+        savePull: 'Save & Sync Now',
+        pullNow: 'Pull Now',
+        pushNow: 'Push Now',
+        setBackup: 'Backup & Restore',
+        exportJson: 'Export JSON',
+        importJson: 'Import JSON',
+        resetDemo: 'Reset Demo Data',
+        addCat: '+ Add Category',
+        addHabit: '+ Add Habit',
+        addSport: '+ Add Sport',
+        addNode: '+ Add Node',
+        addAnchor: '+ Add Anchor',
+        colCat: 'Category',
+        colHabit: 'Habit',
+        colSport: 'Sport',
+        colColor: 'Color',
+        colMinWk: 'Min/wk',
+        colCntWk: '/wk',
+        colMin: 'Min',
+        colTime: 'Time',
+        colAct: 'Activity',
+        colLabel: 'Label',
+        colTarget: 'Target Time',
+        colWkGoal: 'Wk',
+        colDel: 'Del',
+        weekdays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+        workStatus: { work: 'Work', wfh: 'WFH', off: 'Off' },
+        all: 'All',
+        sport: 'Sport',
+        focusRow: 'Focus',
+        todoRow: 'Todo',
+        total: 'Total',
+        sumCol: 'Summary',
+        wkCol: 'Wk',
+        dateCol: 'Date',
+        totalKpi: 'Monthly Completion',
+        saved: 'Saved',
+        save: 'Save',
+        cancel: 'Cancel',
+        clear: 'Clear',
+        del: 'Delete',
+        customOpt: '+ Custom name...',
+        targetTime: 'Target',
+        weeklyTgt: 'Wk Goal',
+        timesUnit: 'x',
+        offMark: 'Off'
       }
     };
 
-    const NAV_ICONS = {
-      weekly: '<rect x="3" y="4" width="18" height="18" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/>',
-      monthly: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/>',
-      details: '<path d="M4 6h16M4 12h16M4 18h10"/>',
-      library: '<path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14l-8-4-8 4V5z"/>',
-      settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'
-    };
+    const t = () => I18N[state.lang || 'zh'] || I18N.zh;
 
     function getDefaultState() {
       return {
@@ -1006,7 +1117,11 @@
           startDate: '2026-12-14',
           sportSlots: 2,
           thresholds: { redMax: 40, yellowMax: 80 },
-          anchors: { outWeekday: '09:00', bath: '22:00', sleepWeekday: '00:15', sleepWeekend: '00:45' },
+          anchorsDef: [
+            { id: 'out', label: '出門', targetTime: '09:00', activeDays: [2, 3, 4], weeklyTarget: 3, isSleep: false, color: '#C9B266' },
+            { id: 'bath', label: '洗澡', targetTime: '22:00', activeDays: [1, 2, 3, 4, 5, 6, 7], weeklyTarget: 6, isSleep: false, color: '#8E7E9B' },
+            { id: 'sleep', label: '睡覺', targetTime: '00:15', activeDays: [1, 2, 3, 4, 5, 6, 7], weeklyTarget: 6, isSleep: true, color: '#7B8E6E' }
+          ],
           weeklyCounts: { reading: 5, journal: 5, langApp: 4, todo: 3 },
           weeklyMinutes: { sport: 240, study: 60, self: 40, craft: 40 },
           timelineNodes: [
@@ -1034,7 +1149,7 @@
             sport3: null,
             todo: { text: '計旅行數', done: true },
             habits: { reading: true, journal: true, langApp: true },
-            anchors: { out: '08:50', bath: '21:48', sleep: '00:08' }
+            anchors: { out: '', bath: '21:48', sleep: '00:08' }
           },
           '2026-12-15': {
             workStatus: 'work',
@@ -1061,81 +1176,110 @@
             focus: { domainKey: 'study', title: 'Waki AI 課', expected: 20, actual: 20, done: false },
             sport1: { type: '瑜伽', duration: 60, done: false },
             sport2: null, sport3: null, todo: null,
-            habits: { reading: false, journal: false, langApp: false },
+            habits: { reading: false, journal: true, langApp: false },
             anchors: { out: '08:58', bath: '', sleep: '' }
-          },
-          '2026-12-18': {
-            workStatus: 'wfh',
-            focus: { domainKey: 'self', title: '周慕姿內耗課', expected: 20, actual: 20, done: false },
-            sport1: { type: '帶氧', duration: 30, done: false },
-            sport2: null, sport3: null, todo: null,
-            habits: { reading: false, journal: false, langApp: false },
-            anchors: { out: '', bath: '', sleep: '' }
-          },
-          '2026-12-19': {
-            workStatus: 'off',
-            focus: { domainKey: 'craft', title: 'COCO 速寫', expected: 20, actual: 20, done: false },
-            sport1: { type: '皮拉提斯', duration: 60, done: false },
-            sport2: { type: '皮拉提斯', duration: 60, done: false },
-            sport3: null, todo: null,
-            habits: { reading: false, journal: false, langApp: false },
-            anchors: { out: '', bath: '', sleep: '' }
-          },
-          '2026-12-20': {
-            workStatus: 'off',
-            focus: { domainKey: 'self', title: '周慕姿內耗課', expected: 20, actual: 20, done: false },
-            sport1: { type: '瑜伽', duration: 60, done: false },
-            sport2: null, sport3: null, todo: null,
-            habits: { reading: false, journal: false, langApp: false },
-            anchors: { out: '', bath: '', sleep: '' }
           }
         }
       };
     }
 
-    let state = loadState();
-    let syncConfig = loadSyncConfig();
-    let syncTimer = null;
+    function migrateState(s) {
+      if (!s.settings) s.settings = getDefaultState().settings;
+      if (!s.settings.anchorsDef || !Array.isArray(s.settings.anchorsDef)) {
+        const old = s.settings.anchors || {};
+        s.settings.anchorsDef = [
+          { id: 'out', label: '出門', targetTime: old.outWeekday || '09:00', activeDays: [2, 3, 4], weeklyTarget: 3, isSleep: false, color: '#C9B266' },
+          { id: 'bath', label: '洗澡', targetTime: old.bath || '22:00', activeDays: [1, 2, 3, 4, 5, 6, 7], weeklyTarget: 6, isSleep: false, color: '#8E7E9B' },
+          { id: 'sleep', label: '睡覺', targetTime: old.sleepWeekday || '00:15', activeDays: [1, 2, 3, 4, 5, 6, 7], weeklyTarget: 6, isSleep: true, color: '#7B8E6E' }
+        ];
+      }
+      if (!s.settings.thresholds) s.settings.thresholds = { redMax: 40, yellowMax: 80 };
+      if (!s.settings.startDate) s.settings.startDate = '2026-12-14';
+      return s;
+    }
 
-    function getLang() { return state.lang === 'en' ? 'en' : 'zh'; }
-    function T() { return I18N[getLang()]; }
+    let state = migrateState(loadState());
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          if (p && p.settings && p.days) return p;
-        }
+        if (raw) return JSON.parse(raw);
+        const oldRaw = localStorage.getItem('slow_living_space_v1');
+        if (oldRaw) return JSON.parse(oldRaw);
       } catch (e) {}
       return getDefaultState();
     }
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      scheduleCloudPush();
+      schedulePush();
     }
 
-    function loadSyncConfig() {
-      try {
-        const raw = localStorage.getItem(SYNC_CONFIG_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return { url: '', key: '' };
+    // Cloud Sync (Google Sheets Apps Script)
+    let syncTimer = null;
+    function getSyncCfg() {
+      try { return JSON.parse(localStorage.getItem(SYNC_STORAGE_KEY) || '{}'); } catch (e) { return {}; }
     }
-
-    function scheduleCloudPush() {
-      if (!syncConfig.url) return;
+    function schedulePush() {
+      const cfg = getSyncCfg();
+      if (!cfg.url) return;
       clearTimeout(syncTimer);
-      syncTimer = setTimeout(() => {
-        fetch(syncConfig.url, {
+      syncTimer = setTimeout(() => pushToCloud(false), 1500);
+    }
+    async function pushToCloud(notify) {
+      const cfg = getSyncCfg();
+      if (!cfg.url) { if (notify) showToast('請先填寫 Web App 網址'); return; }
+      try {
+        await fetch(cfg.url, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ key: syncConfig.key || '', data: state })
-        }).catch(() => {});
-      }, 1500);
+          body: JSON.stringify({ key: cfg.key || '', data: state })
+        });
+        if (notify) showToast('已上傳至雲端');
+      } catch (e) {
+        if (notify) showToast('上傳失敗：' + e.message);
+      }
+    }
+    async function pullFromCloud(notify) {
+      const cfg = getSyncCfg();
+      if (!cfg.url) { if (notify) showToast('請先填寫 Web App 網址'); return; }
+      try {
+        const sep = cfg.url.includes('?') ? '&' : '?';
+        const res = await fetch(`${cfg.url}${sep}key=${encodeURIComponent(cfg.key || '')}&_t=${Date.now()}`, { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.error) {
+          if (notify) showToast('同步失敗：' + data.error);
+          return;
+        }
+        if (data && data.days) {
+          state = migrateState(data);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          applyLang();
+          renderCurrentPage();
+          if (notify) showToast('已從雲端拉取最新資料');
+        } else if (notify) {
+          showToast('雲端暫無資料');
+        }
+      } catch (e) {
+        if (notify) showToast('拉取失敗，請檢查網址與權限');
+      }
+    }
+    function saveAndPullSync() {
+      const url = document.getElementById('syncUrlInput').value.trim();
+      const key = document.getElementById('syncKeyInput').value.trim();
+      localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify({ url, key }));
+      pullFromCloud(true);
     }
 
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && getSyncCfg().url) pullFromCloud(false);
+    });
+    window.addEventListener('focus', () => {
+      if (getSyncCfg().url) pullFromCloud(false);
+    });
+
+    // Helpers
     function toDateStr(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
@@ -1149,73 +1293,79 @@
     function shortMD(str) {
       const d = parseDateStr(str); return `${d.getMonth() + 1}/${d.getDate()}`;
     }
-    function getTodayStr() { return toDateStr(new Date()); }
+    function getIsoWeekday(dateStr) {
+      const g = parseDateStr(dateStr).getDay();
+      return g === 0 ? 7 : g;
+    }
     function fmtDur(min) {
-      const n = Number(min) || 0;
+      const n = Math.round(Number(min) || 0);
       if (n >= 60) {
         const h = n / 60;
         return (Number.isInteger(h) ? h : h.toFixed(1).replace(/\.0$/, '')) + 'h';
       }
       return n + 'm';
     }
+    function getTodayStr() { return toDateStr(new Date()); }
     function getNowHHMM() {
       const n = new Date();
       return `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
     }
-    function isWeekend(ds) {
-      const day = parseDateStr(ds).getDay(); return day === 0 || day === 6;
-    }
-
-    function ensureDay(ds) {
-      if (!state.days[ds]) {
-        state.days[ds] = {
-          workStatus: isWeekend(ds) ? 'off' : 'work',
+    function ensureDay(dateStr) {
+      if (!state.days[dateStr]) {
+        const wd = getIsoWeekday(dateStr);
+        state.days[dateStr] = {
+          workStatus: wd >= 6 ? 'off' : 'work',
           focus: null, sport1: null, sport2: null, sport3: null, todo: null,
-          habits: {}, anchors: { out: '', bath: '', sleep: '' }
+          habits: {}, anchors: {}
         };
       }
-      if (!state.days[ds].habits) state.days[ds].habits = {};
-      if (!state.days[ds].anchors) state.days[ds].anchors = { out: '', bath: '', sleep: '' };
-      return state.days[ds];
+      if (!state.days[dateStr].habits) state.days[dateStr].habits = {};
+      if (!state.days[dateStr].anchors) state.days[dateStr].anchors = {};
+      return state.days[dateStr];
     }
-
-    function hhmmToMin(hhmm, isSleep = false) {
-      if (!hhmm || !hhmm.includes(':')) return null;
-      const [h, m] = hhmm.split(':').map(Number);
+    function hhmmToMin(str, isSleep) {
+      if (!str || !str.includes(':')) return null;
+      const [h, m] = str.split(':').map(Number);
       if (isNaN(h) || isNaN(m)) return null;
-      let t = h * 60 + m;
-      if (isSleep && h < 6) t += 1440;
-      return t;
+      let total = h * 60 + m;
+      if (isSleep && h < 6) total += 1440;
+      return total;
     }
     function minToHHMM(total) {
       if (total == null || isNaN(total)) return '—';
-      let n = Math.round(total) % 1440;
-      if (n < 0) n += 1440;
-      return `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+      let norm = Math.round(total) % 1440;
+      if (norm < 0) norm += 1440;
+      return `${String(Math.floor(norm / 60)).padStart(2, '0')}:${String(norm % 60).padStart(2, '0')}`;
     }
+    function getAnchorStatus(dateStr, anchorDef) {
+      const wd = getIsoWeekday(dateStr);
+      const day = state.days[dateStr];
+      const isOff = day && day.workStatus === 'off';
+      const activeDays = anchorDef.activeDays || [1, 2, 3, 4, 5, 6, 7];
+      const isTrackedDay = activeDays.includes(wd) && !(isOff && activeDays.length < 7);
+      const val = day && day.anchors ? day.anchors[anchorDef.id] : '';
 
-    function hexToRgba(hex, a) {
-      const h = (hex || '#6F8BA4').replace('#', '');
-      const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
-      const r = parseInt(full.slice(0, 2), 16) || 111;
-      const g = parseInt(full.slice(2, 4), 16) || 139;
-      const b = parseInt(full.slice(4, 6), 16) || 164;
-      return `rgba(${r},${g},${b},${a})`;
-    }
-
-    function getAnchorStatus(ds, type) {
-      const d = state.days[ds];
-      const wknd = isWeekend(ds);
-      const isOff = d && d.workStatus === 'off';
-      const val = d && d.anchors ? d.anchors[type] : '';
-      if (type === 'out' && (wknd || isOff)) return { state: 'rest', val: '', label: d && d.workStatus === 'wfh' ? 'WFH' : (getLang() === 'en' ? 'Off' : '休') };
+      if (!isTrackedDay) return { state: 'rest', val: '', label: t().offMark };
       if (!val) return { state: 'empty', val: '', label: '—' };
-      const isSleep = type === 'sleep';
-      const target = type === 'out' ? state.settings.anchors.outWeekday : type === 'bath' ? state.settings.anchors.bath : (wknd ? state.settings.anchors.sleepWeekend : state.settings.anchors.sleepWeekday);
-      const met = hhmmToMin(val, isSleep) <= hhmmToMin(target, isSleep);
+
+      const aM = hhmmToMin(val, anchorDef.isSleep);
+      const tM = hhmmToMin(anchorDef.targetTime, anchorDef.isSleep);
+      const met = aM !== null && tM !== null && aM <= tM;
       return { state: met ? 'met' : 'miss', val, label: val };
     }
-
+    function hexToSoftBg(hex) {
+      const h = (hex || '#6F8BA4').replace('#', '');
+      const r = parseInt(h.substring(0, 2), 16) || 111;
+      const g = parseInt(h.substring(2, 4), 16) || 139;
+      const b = parseInt(h.substring(4, 6), 16) || 164;
+      return `rgba(${r},${g},${b},0.16)`;
+    }
+    function pctTone(pct) {
+      const { redMax, yellowMax } = state.settings.thresholds || { redMax: 40, yellowMax: 80 };
+      if (pct < redMax) return 'red';
+      if (pct < yellowMax) return 'yellow';
+      return 'green';
+    }
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -1223,143 +1373,163 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
-
-    function openModal(title, html) {
-      document.getElementById('modalSheet').innerHTML = `
-        <div class="modal-head">
-          <h3 class="modal-title">${title}</h3>
-          <button class="icon-edit-btn" onclick="closeModal()">✕</button>
-        </div>${html}`;
-      document.getElementById('modalBackdrop').classList.add('open');
-    }
-    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
-
-    /* Navigation & Language */
-    function renderNav() {
-      const t = T();
-      const ids = ['weekly', 'monthly', 'details', 'library', 'settings'];
-      document.getElementById('navBrandTitle').textContent = t.title;
-      document.getElementById('desktopNav').innerHTML = ids.map(id =>
-        `<button class="nav-pill ${state.activePage === id ? 'active' : ''}" onclick="switchPage('${id}')">${t.nav[id]}</button>`
-      ).join('');
-      document.getElementById('mobileNav').innerHTML = ids.map(id => `
-        <button class="bottom-nav-btn ${state.activePage === id ? 'active' : ''}" onclick="switchPage('${id}')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${NAV_ICONS[id]}</svg>
-          <span>${t.nav[id]}</span>
-        </button>`).join('');
+    function toggleCollapse(id, headEl) {
+      const body = document.getElementById(id);
+      const open = body.classList.toggle('open');
+      const span = headEl.querySelector('.small');
+      if (span) span.textContent = open ? t().collapse : t().expand;
     }
 
-    function switchPage(id) {
-      state.activePage = id;
-      saveState();
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + id).classList.add('active');
+    // Navigation & i18n
+    function applyLang() {
+      const tr = t();
+      document.getElementById('brandTitle').textContent = tr.brand;
+      document.getElementById('weeklyHeroTitle').textContent = tr.nav.weekly;
+      document.getElementById('weeklyHeroSub').textContent = tr.weeklySub;
+      document.getElementById('timelineCardTitle').textContent = tr.timelineTitle;
+      document.getElementById('weeklyAnchorTitle').textContent = tr.weeklyAnchorTitle;
+      document.getElementById('weeklyMinTitle').textContent = tr.weeklyMinTitle;
+      document.getElementById('weeklyCountTitle').textContent = tr.weeklyCountTitle;
+      document.getElementById('monthlyHeroTitle').textContent = tr.monthlyTitle;
+      document.getElementById('monthlyHeroSub').textContent = tr.monthlySub;
+      document.getElementById('calCardTitle').textContent = tr.calTitle;
+      document.getElementById('calModeArea').textContent = tr.calArea;
+      document.getElementById('calModeHabit').textContent = tr.calHabit;
+      document.getElementById('donutCardTitle').textContent = tr.donutTitle;
+      document.getElementById('weeklyMatrixTitle').textContent = tr.weeklyMatrixTitle;
+      document.getElementById('habitSumTitle').textContent = tr.habitSumTitle;
+      document.getElementById('anchorSumTitle').textContent = tr.anchorSumTitle;
+      document.getElementById('habitMatrixTitle').textContent = tr.matrixDetail;
+      document.getElementById('anchorMatrixTitle').textContent = tr.matrixDetail;
+      document.getElementById('detailsHeroTitle').textContent = tr.detailsTitle;
+      document.getElementById('detailsHeroSub').textContent = tr.detailsSub;
+      document.getElementById('dTabHabits').textContent = tr.dTabHabits;
+      document.getElementById('dTabAnchors').textContent = tr.dTabAnchors;
+      document.getElementById('dTabActivities').textContent = tr.dTabActivities;
+      document.getElementById('libHeroTitle').textContent = tr.libTitle;
+      document.getElementById('libHeroSub').textContent = tr.libSub;
+      document.getElementById('libAddBtn').textContent = tr.addBtn;
+      document.getElementById('setHeroTitle').textContent = tr.setTitle;
+      document.getElementById('setHeroSub').textContent = tr.setSub;
+      document.getElementById('setGeneralTitle').textContent = tr.setGeneral;
+      document.getElementById('setLangLabel').textContent = tr.setLang;
+      document.getElementById('setSportSlotsLabel').textContent = tr.setSportSlots;
+      document.getElementById('setStartDateLabel').textContent = tr.setStartDate;
+      document.getElementById('setThresholdTitle').textContent = tr.setThreshold;
+      document.getElementById('setFocusTitle').textContent = tr.setFocus;
+      document.getElementById('addFocusBtn').textContent = tr.addCat;
+      document.getElementById('setHabitTitle').textContent = tr.setHabit;
+      document.getElementById('addHabitBtn').textContent = tr.addHabit;
+      document.getElementById('setSportTitle').textContent = tr.setSport;
+      document.getElementById('addSportBtn').textContent = tr.addSport;
+      document.getElementById('setTimelineTitle').textContent = tr.setTimeline;
+      document.getElementById('addTlBtn').textContent = tr.addNode;
+      document.getElementById('setAnchorTitle').textContent = tr.setAnchor;
+      document.getElementById('setAnchorHint').textContent = tr.setAnchorHint;
+      document.getElementById('addAnchorBtn').textContent = tr.addAnchor;
+      document.getElementById('setSyncTitle').textContent = tr.setSync;
+      document.getElementById('setSyncHint').textContent = tr.setSyncHint;
+      document.getElementById('setSyncUrlLabel').textContent = tr.setSyncUrl;
+      document.getElementById('setSyncKeyLabel').textContent = tr.setSyncKey;
+      document.getElementById('savePullBtn').textContent = tr.savePull;
+      document.getElementById('pullNowBtn').textContent = tr.pullNow;
+      document.getElementById('pushNowBtn').textContent = tr.pushNow;
+      document.getElementById('setBackupTitle').textContent = tr.setBackup;
+      document.getElementById('exportBtn').textContent = tr.exportJson;
+      document.getElementById('importBtn').textContent = tr.importJson;
+      document.getElementById('resetBtn').textContent = tr.resetDemo;
       renderNav();
+    }
+
+    function renderNav() {
+      const tr = t();
+      const items = [
+        { id: 'weekly', label: tr.nav.weekly, icon: '<rect x="3" y="4" width="18" height="18" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/>' },
+        { id: 'monthly', label: tr.nav.monthly, icon: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/>' },
+        { id: 'details', label: tr.nav.details, icon: '<path d="M4 6h16M4 12h16M4 18h10"/>' },
+        { id: 'library', label: tr.nav.library, icon: '<path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14l-8-4-8 4V5z"/>' },
+        { id: 'settings', label: tr.nav.settings, icon: '<circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/>' }
+      ];
+      document.getElementById('desktopNav').innerHTML = items.map(it =>
+        `<button class="nav-pill ${state.activePage === it.id ? 'active' : ''}" onclick="switchPage('${it.id}')">${it.label}</button>`
+      ).join('');
+      document.getElementById('mobileNav').innerHTML = items.map(it => `
+        <button class="bottom-nav-btn ${state.activePage === it.id ? 'active' : ''}" onclick="switchPage('${it.id}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${it.icon}</svg>
+          <span>${it.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderCurrentPage() {
+      const id = state.activePage || 'weekly';
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const el = document.getElementById('page-' + id);
+      if (el) el.classList.add('active');
       if (id === 'weekly') renderWeekly();
       if (id === 'monthly') renderMonthly();
       if (id === 'details') renderDetails();
       if (id === 'library') renderLibrary();
       if (id === 'settings') renderSettings();
+    }
+
+    function switchPage(id) {
+      state.activePage = id;
+      saveState();
+      renderNav();
+      renderCurrentPage();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    function changeLanguage(lang) {
-      state.lang = lang;
-      saveState();
-      switchPage(state.activePage);
-    }
-
-    function autoCopyIfEmpty(weekStart) {
-      let hasAny = false;
-      for (let i = 0; i < 7; i++) {
-        const d = state.days[addDays(weekStart, i)];
-        if (d && (d.focus || d.sport1 || d.sport2 || d.sport3 || d.todo)) { hasAny = true; break; }
+    function handleUrlLog() {
+      const params = new URLSearchParams(window.location.search);
+      const log = params.get('log');
+      if (!log) return;
+      const found = state.settings.anchorsDef.find(a => a.id === log);
+      if (found) {
+        const d = ensureDay(getTodayStr());
+        const nowTime = getNowHHMM();
+        d.anchors[found.id] = nowTime;
+        saveState();
+        showToast(`${found.label} ${nowTime}`);
+        window.history.replaceState({}, document.title, window.location.pathname);
       }
-      if (hasAny) return;
-      for (let i = 0; i < 7; i++) {
-        const ds = addDays(weekStart, i);
-        const prev = state.days[addDays(weekStart, i - 7)];
-        if (prev && (prev.focus || prev.sport1 || prev.sport2 || prev.sport3)) {
-          state.days[ds] = {
-            workStatus: prev.workStatus || (isWeekend(ds) ? 'off' : 'work'),
-            focus: prev.focus ? { ...prev.focus, done: false } : null,
-            sport1: prev.sport1 ? { ...prev.sport1, done: false } : null,
-            sport2: prev.sport2 ? { ...prev.sport2, done: false } : null,
-            sport3: prev.sport3 ? { ...prev.sport3, done: false } : null,
-            todo: null, habits: {}, anchors: { out: '', bath: '', sleep: '' }
-          };
-        }
-      }
-      saveState();
     }
 
-    function shiftWeek(delta) {
-      state.weekStart = addDays(state.weekStart, delta * 7);
-      autoCopyIfEmpty(state.weekStart);
-      saveState(); renderWeekly();
-    }
-
-    function toggleTimeLog() {
-      const body = document.getElementById('weeklyTimeTableBody');
-      const arrow = document.getElementById('timeLogArrow');
-      body.classList.toggle('open');
-      arrow.textContent = body.classList.contains('open') ? T().collapse : T().expand;
-    }
-
-    function toggleMonthlyCollapse(bodyId, arrowId) {
-      const b = document.getElementById(bodyId);
-      const a = document.getElementById(arrowId);
-      b.classList.toggle('open');
-      a.textContent = b.classList.contains('open') ? T().collapse : T().expand;
-    }
-
-    function setCalMode(mode) {
-      state.calMode = mode;
-      state.monthFilter = 'ALL';
-      saveState(); renderMonthly();
-    }
-
-    function tapAnchor(type) {
-      const today = getTodayStr();
-      const d = ensureDay(today);
+    // Page 1: Weekly
+    function shiftWeek(delta) { state.weekStart = addDays(state.weekStart, delta * 7); saveState(); renderWeekly(); }
+    function tapAnchor(id) {
+      const aDef = state.settings.anchorsDef.find(a => a.id === id);
+      if (!aDef) return;
+      const d = ensureDay(getTodayStr());
       const nowTime = getNowHHMM();
-      d.anchors[type] = nowTime;
+      d.anchors[id] = nowTime;
       saveState();
-      showToast(`${T()[type]} ${nowTime}`);
+      showToast(`${aDef.label} ${nowTime}`);
       renderWeekly();
     }
-
-    function openTimeCellModal(ds, type) {
-      const d = ensureDay(ds);
-      const cur = d.anchors[type] || '';
-      openModal(`${T()[type]} · ${shortMD(ds)}`, `
-        <div class="form-field">
-          <label>${T()[type]}</label>
-          <input type="time" id="tcInput" class="input" value="${cur}" />
-        </div>
+    function openEditAnchorCell(dateStr, id) {
+      const aDef = state.settings.anchorsDef.find(a => a.id === id);
+      if (!aDef) return;
+      const cur = ensureDay(dateStr).anchors[id] || '';
+      openModal(`${aDef.label} · ${shortMD(dateStr)}`, `
+        <div class="form-field"><label>${aDef.label}</label><input type="time" id="eaTime" class="input" value="${cur}" /></div>
         <div class="modal-actions">
-          <button class="btn btn-soft" onclick="document.getElementById('tcInput').value='${getNowHHMM()}'">${getLang()==='en'?'Now':'現在'}</button>
-          <div style="display:flex;gap:8px;">
-            <button class="btn btn-danger" onclick="setAnchorCell('${ds}','${type}','')">${getLang()==='en'?'Clear':'清除'}</button>
-            <button class="btn btn-primary" onclick="setAnchorCell('${ds}','${type}',document.getElementById('tcInput').value)">${getLang()==='en'?'Save':'儲存'}</button>
-          </div>
+          <button class="btn btn-soft" onclick="saveAnchorCell('${dateStr}','${id}','')">${t().clear}</button>
+          <button class="btn btn-primary" onclick="saveAnchorCell('${dateStr}','${id}',document.getElementById('eaTime').value)">${t().save}</button>
         </div>
       `);
     }
-
-    function setAnchorCell(ds, type, val) {
-      ensureDay(ds).anchors[type] = val;
+    function saveAnchorCell(dateStr, id, val) {
+      ensureDay(dateStr).anchors[id] = val;
       saveState(); closeModal(); renderWeekly();
     }
-
     function cycleWorkStatus(ds) {
       const d = ensureDay(ds);
-      const order = ['work', 'wfh', 'off'];
-      const idx = order.indexOf(d.workStatus || 'work');
-      d.workStatus = order[(idx + 1) % order.length];
+      const list = ['work', 'wfh', 'off'];
+      d.workStatus = list[(list.indexOf(d.workStatus || 'work') + 1) % list.length];
       saveState(); renderWeekly();
     }
-
     function toggleCellDone(ds, field, e) {
       e.stopPropagation();
       const d = ensureDay(ds);
@@ -1367,253 +1537,297 @@
       d[field].done = !d[field].done;
       saveState(); renderWeekly();
     }
-
     function toggleHabit(ds, hKey) {
       const d = ensureDay(ds);
       d.habits[hKey] = !d.habits[hKey];
       saveState(); renderWeekly();
     }
 
-    /* Page 1: Weekly */
     function renderWeekly() {
-      const t = T();
+      const tr = t();
       const today = getTodayStr();
-      const dates = [];
-      for (let i = 0; i < 7; i++) dates.push(addDays(state.weekStart, i));
-
-      document.getElementById('heroTitle').textContent = t.title;
-      document.getElementById('heroSubtitle').textContent = t.quote;
-      document.getElementById('autoCopyHint').textContent = t.autoCopyHint;
-      document.getElementById('timelineHeading').textContent = t.timelineHeading;
-      document.getElementById('anchorBtnHint').textContent = t.anchorBtnHint;
-      document.getElementById('statusReminderHint').textContent = t.statusReminder;
-      document.getElementById('timeLogTitle').textContent = t.timeLog;
-      document.getElementById('weeklyMinHeading').textContent = t.weeklyMin;
-      document.getElementById('weeklyCountHeading').textContent = t.weeklyCount;
-      document.getElementById('weekLabel').textContent = `${shortMD(dates[0])} – ${shortMD(dates[6])}`;
+      const weekDates = Array.from({ length: 7 }, (_, i) => addDays(state.weekStart, i));
+      document.getElementById('weekLabel').textContent = `${shortMD(weekDates[0])} – ${shortMD(weekDates[6])}`;
       document.getElementById('todayDateText').textContent = shortMD(today);
 
-      const tlNodes = state.settings.timelineNodes || [];
-      document.getElementById('timelineTrack').innerHTML =
-        '<div class="timeline-line"></div>' + tlNodes.map(n => `
-          <div class="tl-node">
-            <span class="tl-dot" style="background:${n.color||'#7B8E6E'}"></span>
-            <span class="tl-time">${n.time}</span>
-            <span class="tl-label">${n.label}</span>
-          </div>`).join('');
+      const tl = state.settings.timelineNodes || [];
+      document.getElementById('timelineTrack').innerHTML = '<div class="timeline-line"></div>' +
+        tl.map(n => `<div class="tl-node"><span class="tl-dot" style="background:${n.color}"></span><span class="tl-time">${n.time}</span><span class="tl-label">${n.label}</span></div>`).join('');
 
-      const anchorTypes = ['out', 'bath', 'sleep'];
-      document.getElementById('anchorBtnRow').innerHTML = anchorTypes.map(k => {
-        let met = 0, rec = 0, sum = 0;
-        dates.forEach(ds => {
-          const st = getAnchorStatus(ds, k);
-          if (st.state === 'met' || st.state === 'miss') {
-            rec++; if (st.state === 'met') met++; sum += hhmmToMin(st.val, k === 'sleep');
-          }
-        });
-        const avg = rec ? minToHHMM(sum / rec) : '—';
+      const todayObj = ensureDay(today);
+      document.getElementById('anchorBtnRow').innerHTML = state.settings.anchorsDef.map(a => {
+        const logged = todayObj.anchors[a.id];
         return `
-          <button class="anchor-tap-btn ${k}" onclick="tapAnchor('${k}')">
-            <span>${t[k]}</span>
-            <span class="anchor-tap-sub">${met}/${rec} · ${avg}</span>
-          </button>`;
+          <button class="anchor-tap-btn" style="background:${hexToSoftBg(a.color)};border-color:${a.color}55" onclick="tapAnchor('${a.id}')">
+            <span>${a.label}</span>
+            <span class="anchor-tap-sub">${logged || ('≤ ' + a.targetTime)}</span>
+          </button>
+        `;
       }).join('');
 
-      let ttHtml = '<div class="grid-8" style="margin-bottom:4px;"><div></div>';
-      dates.forEach((ds, i) => {
-        ttHtml += `<div class="day-head ${ds===today?'is-today':''}"><span class="day-name">${t.weekdays[i]}</span><span class="day-date">${shortMD(ds)}</span></div>`;
-      });
-      ttHtml += '</div>';
-      anchorTypes.forEach(k => {
-        ttHtml += `<div class="grid-8" style="margin-bottom:4px;"><div class="grid-row-label">${t[k]}</div>`;
-        dates.forEach(ds => {
-          const st = getAnchorStatus(ds, k);
+      let aHtml = '<div class="grid-8" style="margin-bottom:4px;"><div></div>';
+      weekDates.forEach((_, i) => aHtml += `<div class="day-head" style="padding:2px 0;"><span class="day-name">${tr.weekdays[i]}</span></div>`);
+      aHtml += '</div>';
+      state.settings.anchorsDef.forEach(a => {
+        aHtml += `<div class="grid-8" style="margin-bottom:4px;"><div class="grid-row-label">${a.label}</div>`;
+        weekDates.forEach(ds => {
+          const st = getAnchorStatus(ds, a);
           const cls = st.state === 'met' ? 'met' : st.state === 'miss' ? 'miss' : st.state === 'rest' ? 'rest' : '';
-          ttHtml += `<button class="time-cell ${cls}" onclick="openTimeCellModal('${ds}','${k}')">${st.label}</button>`;
+          aHtml += `<div class="time-cell ${cls}" onclick="openEditAnchorCell('${ds}','${a.id}')">${st.label}</div>`;
         });
-        ttHtml += '</div>';
+        aHtml += '</div>';
       });
-      document.getElementById('weeklyTimeTable').innerHTML = ttHtml;
+      document.getElementById('weeklyAnchorGrid').innerHTML = aHtml;
 
-      let html = '<div class="grid-8" style="margin-bottom:6px;"><div></div>';
-      dates.forEach((ds, i) => {
-        const d = ensureDay(ds);
-        const stKey = d.workStatus || 'work';
-        const pillCls = stKey === 'wfh' ? 'wfh' : stKey === 'off' ? 'off' : '';
-        html += `
-          <div class="day-head ${ds===today?'is-today':''}">
-            <span class="day-name">${t.weekdays[i]}</span>
+      let gHtml = '<div class="grid-8" style="margin-bottom:6px;"><div></div>';
+      weekDates.forEach((ds, i) => {
+        const day = ensureDay(ds);
+        const stCls = day.workStatus === 'wfh' ? 'wfh' : day.workStatus === 'off' ? 'off' : '';
+        gHtml += `
+          <div class="day-head ${ds === today ? 'is-today' : ''}">
+            <span class="day-name">${tr.weekdays[i]}</span>
             <span class="day-date">${shortMD(ds)}</span>
-            <button class="day-status-pill ${pillCls}" onclick="cycleWorkStatus('${ds}')">${t.status[stKey]}</button>
-          </div>`;
+            <button class="day-status-pill ${stCls}" onclick="cycleWorkStatus('${ds}')">${tr.workStatus[day.workStatus] || day.workStatus}</button>
+          </div>
+        `;
       });
-      html += '</div>';
+      gHtml += '</div>';
 
-      html += `<div class="grid-8" style="margin-bottom:7px;"><div class="grid-row-label">${t.todayFocus}</div>`;
-      dates.forEach(ds => {
+      gHtml += `<div class="grid-8" style="margin-bottom:6px;"><div class="grid-row-label">${tr.focusRow}</div>`;
+      weekDates.forEach(ds => {
         const f = ensureDay(ds).focus;
-        if (!f) { html += `<div class="plan-cell empty" onclick="openFocusModal('${ds}')">＋</div>`; }
-        else {
+        if (!f) {
+          gHtml += `<div class="plan-cell empty" onclick="openFocusModal('${ds}')">+</div>`;
+        } else {
           const dom = state.focusDomainsDef.find(x => x.key === f.domainKey) || state.focusDomainsDef[0];
           const mins = f.done && f.actual ? f.actual : f.expected;
-          html += `
-            <div class="plan-cell ${f.done?'is-done':''}" style="background:${hexToRgba(dom.color,0.22)};color:var(--text);" onclick="openFocusModal('${ds}')">
-              <button class="cell-check ${f.done?'done':''}" onclick="toggleCellDone('${ds}','focus',event)">✓</button>
-              <span class="plan-cell-title">${dom.name}</span>
+          gHtml += `
+            <div class="plan-cell ${f.done ? 'is-done' : ''}" style="background:${hexToSoftBg(dom.color)};color:${dom.color}" onclick="openFocusModal('${ds}')">
+              <button class="cell-check ${f.done ? 'done' : ''}" onclick="toggleCellDone('${ds}','focus',event)">✓</button>
+              <span class="plan-cell-title">${f.title || dom.name}</span>
               <span class="plan-cell-sub">${fmtDur(mins)}</span>
-            </div>`;
+            </div>
+          `;
         }
       });
-      html += '</div>';
+      gHtml += '</div>';
 
-      const slots = Math.max(0, Math.min(3, Number(state.settings.sportSlots ?? 2)));
+      const slots = state.settings.sportSlots || 2;
       for (let s = 1; s <= slots; s++) {
         const sk = 'sport' + s;
-        html += `<div class="grid-8" style="margin-bottom:7px;"><div class="grid-row-label">${t.sport} ${s}</div>`;
-        dates.forEach(ds => {
+        gHtml += `<div class="grid-8" style="margin-bottom:6px;"><div class="grid-row-label">${tr.sport}${slots > 1 ? s : ''}</div>`;
+        weekDates.forEach(ds => {
           const sp = ensureDay(ds)[sk];
-          if (!sp) { html += `<div class="plan-cell empty" onclick="openSportModal('${ds}','${sk}')">＋</div>`; }
-          else {
-            html += `
-              <div class="plan-cell ${sp.done?'is-done':''}" style="background:var(--sport-bg);color:var(--text);" onclick="openSportModal('${ds}','${sk}')">
-                <button class="cell-check ${sp.done?'done':''}" onclick="toggleCellDone('${ds}','${sk}',event)">✓</button>
+          if (!sp) {
+            gHtml += `<div class="plan-cell empty" onclick="openSportModal('${ds}','${sk}')">+</div>`;
+          } else {
+            gHtml += `
+              <div class="plan-cell ${sp.done ? 'is-done' : ''}" style="background:var(--sport-bg);color:var(--sport)" onclick="openSportModal('${ds}','${sk}')">
+                <button class="cell-check ${sp.done ? 'done' : ''}" onclick="toggleCellDone('${ds}','${sk}',event)">✓</button>
                 <span class="plan-cell-title">${sp.type}</span>
                 <span class="plan-cell-sub">${fmtDur(sp.duration)}</span>
-              </div>`;
+              </div>
+            `;
           }
         });
-        html += '</div>';
+        gHtml += '</div>';
       }
 
-      html += `<div class="grid-8" style="margin-bottom:10px;"><div class="grid-row-label">${t.todo}</div>`;
-      dates.forEach(ds => {
+      gHtml += `<div class="grid-8" style="margin-bottom:10px;"><div class="grid-row-label">${tr.todoRow}</div>`;
+      weekDates.forEach(ds => {
         const td = ensureDay(ds).todo;
-        if (!td || !td.text) { html += `<div class="plan-cell empty" onclick="openTodoModal('${ds}')">＋</div>`; }
-        else {
-          html += `
-            <div class="plan-cell ${td.done?'is-done':''}" style="background:var(--todo-bg);color:var(--text);" onclick="openTodoModal('${ds}')">
-              <button class="cell-check ${td.done?'done':''}" onclick="toggleCellDone('${ds}','todo',event)">✓</button>
-              <span class="plan-cell-title" style="${td.done?'text-decoration:line-through;opacity:0.6;':''}">${td.text}</span>
-            </div>`;
+        if (!td || !td.text) {
+          gHtml += `<div class="plan-cell empty" onclick="openTodoModal('${ds}')">+</div>`;
+        } else {
+          gHtml += `
+            <div class="plan-cell ${td.done ? 'is-done' : ''}" style="background:var(--todo-bg);color:var(--text)" onclick="openTodoModal('${ds}')">
+              <button class="cell-check ${td.done ? 'done' : ''}" onclick="toggleCellDone('${ds}','todo',event)">✓</button>
+              <span class="plan-cell-title">${td.text}</span>
+            </div>
+          `;
         }
       });
-      html += '</div>';
+      gHtml += '</div>';
 
-      // Soft colored strips with empty circles (tick when done!)
       state.habitsDef.forEach(h => {
-        const stripBg = hexToRgba(h.color || '#7B8E6E', 0.16);
-        html += `<div class="habit-strip-row"><div class="grid-row-label">${h.name}</div><div class="habit-strip" style="background:${stripBg};">`;
-        dates.forEach(ds => {
+        gHtml += `<div class="habit-strip-row"><div class="grid-row-label">${h.name}</div><div class="habit-strip" style="background:${hexToSoftBg(h.color)}">`;
+        weekDates.forEach(ds => {
           const done = !!ensureDay(ds).habits[h.key];
-          html += `<button class="habit-circle-btn ${done?'done':''}" onclick="toggleHabit('${ds}','${h.key}')">${done?'✓':''}</button>`;
+          gHtml += `<button class="habit-circle-btn ${done ? 'done' : ''}" onclick="toggleHabit('${ds}','${h.key}')">✓</button>`;
         });
-        html += '</div></div>';
+        gHtml += '</div></div>';
       });
-      document.getElementById('weeklyGrid').innerHTML = html;
+      document.getElementById('weeklyGrid').innerHTML = gHtml;
 
-      let sportMin = 0, todoCount = 0;
+      let sportMin = 0;
       const domMins = {};
-      state.focusDomainsDef.forEach(dm => domMins[dm.key] = 0);
+      state.focusDomainsDef.forEach(d => domMins[d.key] = 0);
       const habCounts = {};
       state.habitsDef.forEach(h => habCounts[h.key] = 0);
 
-      dates.forEach(ds => {
+      weekDates.forEach(ds => {
         const d = ensureDay(ds);
-        ['sport1','sport2','sport3'].forEach(sk => { if (d[sk] && d[sk].done) sportMin += Number(d[sk].duration)||0; });
-        if (d.focus && d.focus.done) domMins[d.focus.domainKey] = (domMins[d.focus.domainKey]||0) + Number(d.focus.actual||d.focus.expected||0);
-        if (d.todo && d.todo.done) todoCount++;
+        for (let s = 1; s <= slots; s++) {
+          const sp = d['sport' + s];
+          if (sp && sp.done) sportMin += Number(sp.duration) || 0;
+        }
+        if (d.focus && d.focus.done) {
+          const m = Number(d.focus.actual || d.focus.expected || 0);
+          domMins[d.focus.domainKey] = (domMins[d.focus.domainKey] || 0) + m;
+        }
         state.habitsDef.forEach(h => { if (d.habits[h.key]) habCounts[h.key]++; });
       });
 
-      const wm = state.settings.weeklyMinutes;
-      const wc = state.settings.weeklyCounts;
-      document.getElementById('weeklyMinBars').innerHTML =
-        renderProgBar(t.sport, sportMin, wm.sport||240, t.minUnit, '#7B8E6E') +
-        state.focusDomainsDef.map(dm => renderProgBar(dm.name, domMins[dm.key]||0, wm[dm.key]||40, t.minUnit, dm.color)).join('');
+      const tm = state.settings.weeklyMinutes;
+      let minBarsHtml = renderProgBar(tr.sport, sportMin, tm.sport || 240, 'min', '#7B8E6E');
+      state.focusDomainsDef.forEach(d => {
+        minBarsHtml += renderProgBar(d.name, domMins[d.key] || 0, tm[d.key] || 40, 'min', d.color);
+      });
+      document.getElementById('weeklyMinBars').innerHTML = minBarsHtml;
 
-      document.getElementById('weeklyCountBars').innerHTML =
-        state.habitsDef.map(h => renderProgBar(h.name, habCounts[h.key]||0, wc[h.key]||5, t.countUnit, h.color||'#C9B266')).join('') +
-        renderProgBar(t.todo, todoCount, wc.todo||3, t.countUnit, '#A39A90');
+      let cntBarsHtml = '';
+      state.habitsDef.forEach(h => {
+        cntBarsHtml += renderProgBar(h.name, habCounts[h.key] || 0, state.settings.weeklyCounts[h.key] || 5, 'x', h.color);
+      });
+      document.getElementById('weeklyCountBars').innerHTML = cntBarsHtml;
     }
 
     function renderProgBar(label, val, target, unit, color) {
-      const safe = Math.max(1, Number(target)||1);
+      const safe = Math.max(1, Number(target) || 1);
       const pct = Math.round((val / safe) * 100);
-      const valTxt = unit === 'm' ? fmtDur(val) : `${val} ${unit}`;
-      const tgtTxt = unit === 'm' ? fmtDur(target) : `${target} ${unit}`;
+      const valStr = unit === 'min' ? fmtDur(val) : `${val}`;
+      const tgtStr = unit === 'min' ? fmtDur(target) : `${target}`;
       return `
         <div class="prog-row">
           <div class="prog-head">
-            <span class="prog-name">${label} ${val>=safe?'★':''}</span>
-            <span class="muted">${valTxt} / ${tgtTxt} (${pct}%)</span>
+            <span class="prog-name">${label}</span>
+            <span class="muted">${valStr} / ${tgtStr} (${pct}%)</span>
           </div>
-          <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100,pct)}%;background:${color};"></div></div>
-        </div>`;
+          <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, pct)}%;background:${color}"></div></div>
+        </div>
+      `;
     }
 
-    /* Modals */
-    function openFocusModal(ds) {
-      const d = ensureDay(ds);
-      const f = d.focus || { domainKey: state.focusDomainsDef[0]?.key||'study', title: '', expected: 20, actual: 20, done: false };
-      openModal(`${T().todayFocus} · ${shortMD(ds)}`, `
-        <div class="form-field"><label>${T().todayFocus}</label>
-          <select id="fmDom" class="select">${state.focusDomainsDef.map(dm=>`<option value="${dm.key}" ${f.domainKey===dm.key?'selected':''}>${dm.name}</option>`).join('')}</select>
+    // Modal System
+    function openModal(title, html) {
+      document.getElementById('modalSheet').innerHTML = `<div class="modal-head"><h3 class="modal-title">${title}</h3><button class="icon-edit-btn" onclick="closeModal()">✕</button></div>${html}`;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+
+    function openFocusModal(dateStr) {
+      const f = ensureDay(dateStr).focus || { domainKey: state.focusDomainsDef[0].key, title: '', expected: 20, actual: 20, done: false };
+      const domOpts = state.focusDomainsDef.map(d => `<option value="${d.key}" ${f.domainKey === d.key ? 'selected' : ''}>${d.name}</option>`).join('');
+      openModal(`${t().focusRow} · ${shortMD(dateStr)}`, `
+        <div class="form-field">
+          <label>Category</label>
+          <select id="fmDomain" class="select" onchange="refreshFocusLibSelect()">${domOpts}</select>
         </div>
-        <div class="form-field"><label>${getLang()==='en'?'Task':'任務名稱'}</label><input id="fmTitle" class="input" value="${f.title||''}" /></div>
+        <div class="form-field">
+          <label>Library Item</label>
+          <select id="fmLibSelect" class="select" onchange="onPickFocusLib()"></select>
+        </div>
+        <div class="form-field" id="fmCustomWrap" style="display:none;">
+          <label>Custom Name</label>
+          <input type="text" id="fmCustomTitle" class="input" value="${f.title || ''}" />
+        </div>
         <div class="form-grid">
-          <div class="form-field"><label>${getLang()==='en'?'Planned':'預計'} (${T().minUnit})</label><input id="fmExp" type="number" class="input" value="${f.expected||20}" /></div>
-          <div class="form-field"><label>${getLang()==='en'?'Actual':'實際'} (${T().minUnit})</label><input id="fmAct" type="number" class="input" value="${f.actual||f.expected||20}" /></div>
+          <div class="form-field"><label>Planned (m)</label><input type="number" id="fmExp" class="input" value="${f.expected || 20}" /></div>
+          <div class="form-field"><label>Actual (m)</label><input type="number" id="fmAct" class="input" value="${f.actual || f.expected || 20}" /></div>
         </div>
         <div class="modal-actions">
-          <button class="btn btn-danger" onclick="ensureDay('${ds}').focus=null;saveState();closeModal();renderWeekly();">${getLang()==='en'?'Clear':'清空'}</button>
-          <button class="btn btn-primary" onclick="saveFocus('${ds}')">${getLang()==='en'?'Save':'儲存'}</button>
-        </div>`);
+          <button class="btn btn-danger" onclick="saveFocus('${dateStr}',true)">${t().clear}</button>
+          <button class="btn btn-primary" onclick="saveFocus('${dateStr}',false)">${t().save}</button>
+        </div>
+      `);
+      refreshFocusLibSelect(f.title);
     }
-    function saveFocus(ds) {
-      const d = ensureDay(ds);
-      d.focus = {
-        domainKey: document.getElementById('fmDom').value,
-        title: document.getElementById('fmTitle').value.trim(),
-        expected: Number(document.getElementById('fmExp').value)||20,
-        actual: Number(document.getElementById('fmAct').value)||20,
-        done: d.focus ? d.focus.done : false
+
+    function refreshFocusLibSelect(currentTitle) {
+      const dk = document.getElementById('fmDomain').value;
+      const items = state.library.filter(it => it.domainKey === dk && it.status === 'active');
+      const allItems = state.library.filter(it => it.domainKey === dk);
+      const list = items.length ? items : allItems;
+      const sel = document.getElementById('fmLibSelect');
+      let opts = list.map(it => `<option value="${it.title}" data-dur="${it.duration}" ${currentTitle === it.title ? 'selected' : ''}>${it.title} (${it.duration}m)</option>`).join('');
+      const matched = list.some(it => it.title === currentTitle);
+      opts += `<option value="__CUSTOM__" ${(!matched && currentTitle) ? 'selected' : ''}>${t().customOpt}</option>`;
+      sel.innerHTML = opts;
+      onPickFocusLib(true);
+    }
+
+    function onPickFocusLib(skipDur) {
+      const sel = document.getElementById('fmLibSelect');
+      const isCustom = sel.value === '__CUSTOM__';
+      document.getElementById('fmCustomWrap').style.display = isCustom ? 'flex' : 'none';
+      if (!isCustom && !skipDur) {
+        const opt = sel.options[sel.selectedIndex];
+        if (opt && opt.dataset.dur) {
+          document.getElementById('fmExp').value = opt.dataset.dur;
+          document.getElementById('fmAct').value = opt.dataset.dur;
+        }
+      }
+    }
+
+    function saveFocus(dateStr, clearIt) {
+      const d = ensureDay(dateStr);
+      if (clearIt) { d.focus = null; }
+      else {
+        const sel = document.getElementById('fmLibSelect');
+        const title = sel.value === '__CUSTOM__' ? document.getElementById('fmCustomTitle').value.trim() : sel.value;
+        d.focus = {
+          domainKey: document.getElementById('fmDomain').value,
+          title,
+          expected: Number(document.getElementById('fmExp').value) || 20,
+          actual: Number(document.getElementById('fmAct').value) || 20,
+          done: d.focus ? d.focus.done : false
+        };
+      }
+      saveState(); closeModal(); renderWeekly();
+    }
+
+    function openSportModal(dateStr, sk) {
+      const sp = ensureDay(dateStr)[sk] || { type: state.sportsDef[0].name, duration: state.sportsDef[0].defaultMin, done: false };
+      const opts = state.sportsDef.map(s => `<option value="${s.name}" data-dur="${s.defaultMin}" ${sp.type === s.name ? 'selected' : ''}>${s.name}</option>`).join('');
+      openModal(`${t().sport} · ${shortMD(dateStr)}`, `
+        <div class="form-grid">
+          <div class="form-field"><label>Type</label><select id="smType" class="select" onchange="document.getElementById('smDur').value=this.options[this.selectedIndex].dataset.dur">${opts}</select></div>
+          <div class="form-field"><label>Minutes</label><input type="number" id="smDur" class="input" value="${sp.duration}" /></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-danger" onclick="saveSport('${dateStr}','${sk}',true)">${t().clear}</button>
+          <button class="btn btn-primary" onclick="saveSport('${dateStr}','${sk}',false)">${t().save}</button>
+        </div>
+      `);
+    }
+    function saveSport(dateStr, sk, clearIt) {
+      const d = ensureDay(dateStr);
+      d[sk] = clearIt ? null : {
+        type: document.getElementById('smType').value,
+        duration: Number(document.getElementById('smDur').value) || 30,
+        done: d[sk] ? d[sk].done : false
       };
       saveState(); closeModal(); renderWeekly();
     }
 
-    function openSportModal(ds, sk) {
-      const sp = ensureDay(ds)[sk] || { type: state.sportsDef[0]?.name||'瑜伽', duration: 60, done: false };
-      openModal(`${T().sport} · ${shortMD(ds)}`, `
-        <div class="form-grid">
-          <div class="form-field"><label>${T().sport}</label>
-            <select id="smType" class="select" onchange="const f=state.sportsDef.find(x=>x.name===this.value);if(f)document.getElementById('smDur').value=f.defaultMin;">
-              ${state.sportsDef.map(x=>`<option value="${x.name}" ${sp.type===x.name?'selected':''}>${x.name}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-field"><label>${T().minUnit}</label><input id="smDur" type="number" class="input" value="${sp.duration||60}" /></div>
-        </div>
+    function openTodoModal(dateStr) {
+      const td = ensureDay(dateStr).todo || { text: '', done: false };
+      openModal(`${t().todoRow} · ${shortMD(dateStr)}`, `
+        <div class="form-field"><input type="text" id="tmText" class="input" value="${td.text || ''}" /></div>
         <div class="modal-actions">
-          <button class="btn btn-danger" onclick="ensureDay('${ds}')['${sk}']=null;saveState();closeModal();renderWeekly();">${getLang()==='en'?'Clear':'清空'}</button>
-          <button class="btn btn-primary" onclick="saveSport('${ds}','${sk}')">${getLang()==='en'?'Save':'儲存'}</button>
-        </div>`);
+          <button class="btn btn-danger" onclick="saveTodo('${dateStr}',true)">${t().clear}</button>
+          <button class="btn btn-primary" onclick="saveTodo('${dateStr}',false)">${t().save}</button>
+        </div>
+      `);
     }
-    function saveSport(ds, sk) {
-      const d = ensureDay(ds);
-      d[sk] = { type: document.getElementById('smType').value, duration: Number(document.getElementById('smDur').value)||30, done: d[sk]?d[sk].done:false };
+    function saveTodo(dateStr, clearIt) {
+      const d = ensureDay(dateStr);
+      const txt = document.getElementById('tmText').value.trim();
+      d.todo = (clearIt || !txt) ? null : { text: txt, done: d.todo ? d.todo.done : false };
       saveState(); closeModal(); renderWeekly();
     }
 
-    function openTodoModal(ds) {
-      const td = ensureDay(ds).todo || { text: '', done: false };
-      openModal(`${T().todo} · ${shortMD(ds)}`, `
-        <div class="form-field"><label>${T().todo}</label><input id="tmText" class="input" value="${td.text||''}" /></div>
-        <div class="modal-actions">
-          <button class="btn btn-danger" onclick="ensureDay('${ds}').todo=null;saveState();closeModal();renderWeekly();">${getLang()==='en'?'Clear':'清空'}</button>
-          <button class="btn btn-primary" onclick="const v=document.getElementById('tmText').value.trim();ensureDay('${ds}').todo=v?{text:v,done:false}:null;saveState();closeModal();renderWeekly();">${getLang()==='en'?'Save':'儲存'}</button>
-        </div>`);
-    }
-
-    /* Page 2: Monthly Summary */
+    // Page 2: Monthly
     function shiftMonth(delta) {
       const [y, m] = state.monthYear.split('-').map(Number);
       const d = new Date(y, m - 1 + delta, 1);
@@ -1622,528 +1836,499 @@
       if (state.activePage === 'monthly') renderMonthly();
       if (state.activePage === 'details') renderDetails();
     }
+    function setCalMode(mode) {
+      state.calMode = mode;
+      state.monthFilter = 'ALL';
+      saveState();
+      renderMonthly();
+    }
+    function setMonthFilter(f) { state.monthFilter = f; saveState(); renderMonthly(); }
     function getMonthDates(ym) {
       const [y, m] = ym.split('-').map(Number);
       const total = new Date(y, m, 0).getDate();
-      const arr = [];
-      for (let i = 1; i <= total; i++) arr.push(`${y}-${String(m).padStart(2,'0')}-${String(i).padStart(2,'0')}`);
-      return arr;
+      return Array.from({ length: total }, (_, i) => `${y}-${String(m).padStart(2, '0')}-${String(i + 1).padStart(2, '0')}`);
     }
     function getWeeksInMonth(ym) {
       const [y, m] = ym.split('-').map(Number);
       const first = new Date(y, m - 1, 1);
       const last = new Date(y, m, 0);
-      const dow = first.getDay();
+      const g = first.getDay();
       let cur = new Date(first);
-      cur.setDate(first.getDate() - (dow === 0 ? 6 : dow - 1));
+      cur.setDate(first.getDate() - (g === 0 ? 6 : g - 1));
       const weeks = [];
       while (cur <= last) {
-        const days = [];
-        for (let i = 0; i < 7; i++) { const dd = new Date(cur); dd.setDate(cur.getDate() + i); days.push(toDateStr(dd)); }
-        weeks.push({ label: `${weeks.length + 1}`, range: `${shortMD(days[0])}–${shortMD(days[6])}`, days });
+        const w = Array.from({ length: 7 }, (_, i) => {
+          const d = new Date(cur); d.setDate(cur.getDate() + i); return toDateStr(d);
+        });
+        weeks.push(w);
         cur.setDate(cur.getDate() + 7);
       }
       return weeks;
     }
 
     function renderMonthly() {
-      const t = T();
-      const en = getLang() === 'en';
+      const tr = t();
       const [y, m] = state.monthYear.split('-').map(Number);
+      document.getElementById('monthLabelCharts').textContent = `${y} / ${String(m).padStart(2, '0')}`;
+      document.getElementById('calModeArea').classList.toggle('active', state.calMode === 'area');
+      document.getElementById('calModeHabit').classList.toggle('active', state.calMode === 'habit');
+
       const dates = getMonthDates(state.monthYear);
       const weeks = getWeeksInMonth(state.monthYear);
-      const startDate = state.settings.startDate || '';
-      const activeWeeks = startDate ? weeks.filter(w => w.days[6] >= startDate) : weeks;
-      const wCount = Math.max(1, activeWeeks.length);
-      const calMode = state.calMode === 'habit' ? 'habit' : 'area';
+      const startDate = state.settings.startDate || '2000-01-01';
+      const activeWeeks = weeks.filter(w => w[6] >= startDate);
+      const weeksCount = Math.max(1, activeWeeks.length);
 
-      document.getElementById('monthlyHeroTitle').textContent = t.monthlyTitle;
-      document.getElementById('monthlyHeroSub').textContent = t.monthlySub;
-      document.getElementById('monthLabelCharts').textContent = `${y} / ${m}`;
-      document.getElementById('calTitle').textContent = t.calTitle;
-      document.getElementById('calModeArea').textContent = en ? 'Category' : '分類';
-      document.getElementById('calModeHabit').textContent = en ? 'Habits' : '習慣';
-      document.getElementById('calModeArea').classList.toggle('active', calMode === 'area');
-      document.getElementById('calModeHabit').classList.toggle('active', calMode === 'habit');
-      document.getElementById('donutTitle').textContent = t.donutTitle;
-      document.getElementById('weeklyProgTitle').textContent = t.weeklyProg;
-      document.getElementById('habitSumTitle').textContent = t.habitSum;
-      document.getElementById('anchorSumTitle').textContent = t.anchorSum;
-      document.getElementById('habitWeeklyLabel').textContent = t.weeklyDetail;
-      document.getElementById('anchorWeeklyLabel').textContent = t.weeklyDetail;
-      document.getElementById('anchorExemptHint').textContent = t.exemptHint;
-
-      const cats = [
-        { key: 'sport', label: t.sport, color: '#7B8E6E', min: 0, target: (state.settings.weeklyMinutes.sport||240) * wCount },
-        ...state.focusDomainsDef.map(dm => ({ key: dm.key, label: dm.name, color: dm.color, min: 0, target: (state.settings.weeklyMinutes[dm.key]||40) * wCount }))
-      ];
-      dates.forEach(ds => {
-        const d = state.days[ds]; if (!d) return;
-        ['sport1','sport2','sport3'].forEach(sk => { if (d[sk] && d[sk].done) cats[0].min += Number(d[sk].duration)||0; });
-        if (d.focus && d.focus.done) {
-          const c = cats.find(x => x.key === d.focus.domainKey);
-          if (c) c.min += Number(d.focus.actual||d.focus.expected||0);
-        }
-      });
-      const totalMin = cats.reduce((a, b) => a + b.min, 0);
-      const totalTarget = cats.reduce((a, b) => a + b.target, 0);
-      const totalPct = totalTarget ? Math.round((totalMin / totalTarget) * 100) : 0;
+      const slots = state.settings.sportSlots || 2;
+      const tm = state.settings.weeklyMinutes;
       const th = state.settings.thresholds || { redMax: 40, yellowMax: 80 };
-      const kpiColor = totalPct >= th.yellowMax ? 'var(--met)' : totalPct >= th.redMax ? 'var(--warn)' : 'var(--miss)';
+
+      let sportMonth = 0;
+      const domMonth = {};
+      state.focusDomainsDef.forEach(d => domMonth[d.key] = 0);
+      let weekTargetSum = Number(tm.sport || 240);
+      state.focusDomainsDef.forEach(d => weekTargetSum += Number(tm[d.key] || 40));
+
+      let matrixHtml = `<table class="detail-table"><thead><tr><th>${tr.wkCol}</th><th>${tr.sport.slice(0,2)}</th>`;
+      state.focusDomainsDef.forEach(d => matrixHtml += `<th>${d.name.slice(0,2)}</th>`);
+      matrixHtml += `<th style="text-align:right;padding-right:6px;">${tr.sumCol}</th></tr></thead><tbody>`;
+
+      weeks.forEach((w, idx) => {
+        let wSport = 0; const wDom = {};
+        state.focusDomainsDef.forEach(d => wDom[d.key] = 0);
+        w.forEach(ds => {
+          const d = state.days[ds]; if (!d) return;
+          for (let s = 1; s <= slots; s++) {
+            const sp = d['sport' + s];
+            if (sp && sp.done) wSport += Number(sp.duration) || 0;
+          }
+          if (d.focus && d.focus.done) {
+            const min = Number(d.focus.actual || d.focus.expected || 0);
+            wDom[d.focus.domainKey] = (wDom[d.focus.domainKey] || 0) + min;
+          }
+        });
+        sportMonth += wSport;
+        state.focusDomainsDef.forEach(d => domMonth[d.key] += wDom[d.key]);
+
+        const wTot = wSport + Object.values(wDom).reduce((a, b) => a + b, 0);
+        const wPct = Math.round((wTot / Math.max(1, weekTargetSum)) * 100);
+        const wTone = pctTone(wPct);
+        const barCol = wTone === 'red' ? 'var(--miss)' : wTone === 'yellow' ? '#D4B44A' : 'var(--met)';
+
+        matrixHtml += `<tr><td>${idx + 1}</td>`;
+        const spPct = Math.round((wSport / Math.max(1, tm.sport || 240)) * 100);
+        matrixHtml += `<td>${wSport ? `<div class="m-badge badge-${pctTone(spPct)}"><span class="m-val">${fmtDur(wSport)}</span><span class="m-pct">${spPct}%</span></div>` : `<div class="m-badge badge-empty">—</div>`}</td>`;
+        state.focusDomainsDef.forEach(d => {
+          const val = wDom[d.key] || 0;
+          const pct = Math.round((val / Math.max(1, tm[d.key] || 40)) * 100);
+          matrixHtml += `<td>${val ? `<div class="m-badge badge-${pctTone(pct)}"><span class="m-val">${fmtDur(val)}</span><span class="m-pct">${pct}%</span></div>` : `<div class="m-badge badge-empty">—</div>`}</td>`;
+        });
+        matrixHtml += `<td class="sum-cell"><div class="sum-pill-top"><div class="sum-bar"><div class="sum-bar-fill" style="width:${Math.min(100,wPct)}%;background:${barCol}"></div></div><span class="sum-pct" style="color:${wTot ? barCol : 'var(--muted)'}">${wPct}%</span></div><div class="sum-dur">${fmtDur(wTot)}</div></td></tr>`;
+      });
+
+      const monthTargetSum = weekTargetSum * weeksCount;
+      const monthActualSum = sportMonth + Object.values(domMonth).reduce((a, b) => a + b, 0);
+      const monthPct = Math.round((monthActualSum / Math.max(1, monthTargetSum)) * 100);
+      const mTone = pctTone(monthPct);
+      const mColor = mTone === 'red' ? 'var(--miss)' : mTone === 'yellow' ? '#D4B44A' : 'var(--met)';
+
+      matrixHtml += `<tr><td>${tr.total}</td><td><div class="m-badge badge-total"><span class="m-val">${fmtDur(sportMonth)}</span><span class="m-pct">${Math.round((sportMonth / Math.max(1,(tm.sport||240)*weeksCount))*100)}%</span></div></td>`;
+      state.focusDomainsDef.forEach(d => {
+        const val = domMonth[d.key];
+        matrixHtml += `<td><div class="m-badge badge-total"><span class="m-val">${fmtDur(val)}</span><span class="m-pct">${Math.round((val / Math.max(1,(tm[d.key]||40)*weeksCount))*100)}%</span></div></td>`;
+      });
+      matrixHtml += `<td class="sum-cell"><div class="sum-pill-top"><div class="sum-bar"><div class="sum-bar-fill" style="width:${Math.min(100,monthPct)}%;background:${mColor}"></div></div><span class="sum-pct" style="color:${mColor}">${monthPct}%</span></div><div class="sum-dur">${fmtDur(monthActualSum)}</div></td></tr></tbody></table>`;
+
+      document.getElementById('weeklyMatrixWrap').innerHTML = matrixHtml;
+      document.getElementById('scaleBarWrap').innerHTML = `
+        <div class="scale-bar-wrap">
+          <div class="scale-bar">
+            <div class="scale-seg-red" style="width:${th.redMax}%"></div>
+            <div class="scale-seg-yellow" style="width:${Math.max(0, th.yellowMax - th.redMax)}%"></div>
+            <div class="scale-seg-green" style="width:${Math.max(0, 100 - th.yellowMax)}%"></div>
+          </div>
+          <div class="scale-labels"><span></span><span>${th.redMax}%</span><span>${th.yellowMax}%</span><span></span></div>
+        </div>
+      `;
 
       document.getElementById('monthlyHeroKpi').innerHTML = `
-        <div class="hero-kpi-top">
-          <span class="hero-kpi-title">${y} / ${m} ${en?'Monthly Completion':'本月總完成度'}</span>
-          <div class="hero-kpi-right">
-            <span class="hero-kpi-sub">${fmtDur(totalMin)} / ${fmtDur(totalTarget)}</span>
-            <span class="hero-kpi-pct" style="color:${kpiColor};">${totalPct}%</span>
+        <div class="hero-kpi-card">
+          <div class="hero-kpi-top">
+            <div class="hero-kpi-title">${y} / ${String(m).padStart(2,'0')} ${tr.totalKpi}</div>
+            <div class="hero-kpi-right">
+              <div class="hero-kpi-sub">${fmtDur(monthActualSum)} / ${fmtDur(monthTargetSum)}</div>
+              <div class="hero-kpi-pct" style="color:${mColor}">${monthPct}%</div>
+            </div>
           </div>
+          <div class="hero-kpi-bar"><div class="hero-kpi-fill" style="width:${Math.min(100, monthPct)}%;background:${mColor}"></div></div>
         </div>
-        <div class="prog-track" style="height:10px;border-color:transparent;"><div class="prog-fill" style="width:${Math.min(100,totalPct)}%;background:${kpiColor};opacity:0.88;"></div></div>`;
+      `;
 
-      const filters = calMode === 'area'
-        ? [{ k: 'ALL', l: t.all }, { k: 'sport', l: t.sport, color: '#7B8E6E' }, ...state.focusDomainsDef.map(dm => ({ k: dm.key, l: dm.name, color: dm.color }))]
-        : [{ k: 'ALL', l: t.all }, ...state.habitsDef.map(h => ({ k: h.key, l: h.name, color: h.color || '#C9B266' }))];
-
-      document.getElementById('monthDomainFilters').innerHTML = filters.map(f =>
-        `<button class="filter-pill ${state.monthFilter===f.k?'active':''}" onclick="state.monthFilter='${f.k}';saveState();renderMonthly();">${f.l}</button>`
+      const fDefs = state.calMode === 'area'
+        ? [{ k: 'ALL', n: tr.all, c: '' }, { k: 'SPORT', n: tr.sport, c: '#7B8E6E' }, ...state.focusDomainsDef.map(d => ({ k: d.key, n: d.name, c: d.color }))]
+        : [{ k: 'ALL', n: tr.all, c: '' }, ...state.habitsDef.map(h => ({ k: h.key, n: h.name, c: h.color }))];
+      document.getElementById('monthFilterRow').innerHTML = fDefs.map(f =>
+        `<button class="filter-pill ${state.monthFilter === f.k ? 'active' : ''}" onclick="setMonthFilter('${f.k}')">${f.n}</button>`
       ).join('');
-      document.getElementById('calFilterHint').textContent = filters.find(x => x.k === state.monthFilter)?.l || t.all;
 
       const firstDay = new Date(y, m - 1, 1).getDay();
       const pad = firstDay === 0 ? 6 : firstDay - 1;
       const today = getTodayStr();
-      let calHtml = t.weekdays.map(w => `<div class="cal-head">${w}</div>`).join('');
+      let calHtml = tr.weekdays.map(w => `<div class="cal-head">${w}</div>`).join('');
       for (let i = 0; i < pad; i++) calHtml += '<div></div>';
       dates.forEach(ds => {
-        const d = state.days[ds];
-        const dots = [];
+        const d = state.days[ds]; const dots = [];
         if (d) {
-          if (calMode === 'area') {
-            if ((state.monthFilter === 'ALL' || state.monthFilter === 'sport') && ['sport1','sport2','sport3'].some(k => d[k] && d[k].done)) dots.push('#7B8E6E');
-            if (d.focus && d.focus.done && (state.monthFilter === 'ALL' || state.monthFilter === d.focus.domainKey)) {
-              const dm = state.focusDomainsDef.find(x => x.key === d.focus.domainKey);
-              dots.push(dm ? dm.color : '#6F8BA4');
-            }
+          if (state.calMode === 'area') {
+            const hasSport = (d.sport1 && d.sport1.done) || (d.sport2 && d.sport2.done) || (d.sport3 && d.sport3.done);
+            if (hasSport && (state.monthFilter === 'ALL' || state.monthFilter === 'SPORT')) dots.push('#7B8E6E');
+            state.focusDomainsDef.forEach(dom => {
+              if (d.focus && d.focus.done && d.focus.domainKey === dom.key && (state.monthFilter === 'ALL' || state.monthFilter === dom.key)) dots.push(dom.color);
+            });
           } else {
             state.habitsDef.forEach(h => {
-              if ((state.monthFilter === 'ALL' || state.monthFilter === h.key) && d.habits && d.habits[h.key]) {
-                dots.push(h.color || '#C9B266');
-              }
+              if (d.habits && d.habits[h.key] && (state.monthFilter === 'ALL' || state.monthFilter === h.key)) dots.push(h.color);
             });
           }
         }
-        calHtml += `
-          <div class="cal-day-wrap">
-            <div class="cal-circle ${ds===today?'today':''}">${Number(ds.slice(8))}</div>
-            <div class="cal-dots">${dots.map(c=>`<span class="cal-dot" style="background:${c}"></span>`).join('')}</div>
-          </div>`;
+        calHtml += `<div class="cal-day-wrap"><div class="cal-circle ${ds === today ? 'today' : ''}">${Number(ds.slice(8))}</div><div class="cal-dots">${dots.map(c => `<span class="cal-dot" style="background:${c}"></span>`).join('')}</div></div>`;
       });
       document.getElementById('monthlyCalendar').innerHTML = calHtml;
-      document.getElementById('monthlyCalLegend').innerHTML = filters.slice(1).map(f =>
-        `<span class="cal-legend-item"><span class="cal-dot" style="width:8px;height:8px;background:${f.color}"></span>${f.l}</span>`
+      document.getElementById('calLegend').innerHTML = fDefs.filter(f => f.k !== 'ALL').map(f =>
+        `<span class="cal-legend-item"><span class="legend-swatch" style="background:${f.c}"></span>${f.n}</span>`
       ).join('');
 
-      const r = 64, circ = 2 * Math.PI * r;
-      let offset = 0, segs = '';
-      if (totalMin === 0) {
-        segs = `<circle cx="85" cy="85" r="${r}" fill="none" stroke="#E5DFD5" stroke-width="22"/>`;
-      } else {
-        cats.forEach(c => {
-          if (c.min <= 0) return;
-          const dash = (c.min / totalMin) * circ;
-          segs += `<circle cx="85" cy="85" r="${r}" fill="none" stroke="${c.color}" stroke-width="22" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 85 85)" />`;
-          offset += dash;
-        });
-      }
-      document.getElementById('donutWrap').innerHTML = `
-        <svg viewBox="0 0 170 170" width="170" height="170">${segs}</svg>
-        <div class="donut-center">
-          <div class="donut-total">${(totalMin / 60).toFixed(1)}</div>
-          <div class="small muted">${t.totalHrs}</div>
-        </div>`;
-      document.getElementById('donutLegend').innerHTML = cats.map(c => {
-        const p = c.target ? Math.round((c.min / c.target) * 100) : 0;
-        return `
-          <div class="legend-item">
-            <span class="legend-left"><span class="legend-swatch" style="background:${c.color}"></span>${c.label}</span>
-            <span><strong>${fmtDur(c.min)}</strong> / ${fmtDur(c.target)} (${p}%)</span>
-          </div>`;
-      }).join('');
-
-      document.getElementById('weeklyProgHint').innerHTML = `
-        <div class="scale-bar-box">
-          <div class="scale-bar">
-            <div class="scale-seg-red" style="width:${th.redMax}%;"></div>
-            <div class="scale-divider" style="left:${th.redMax}%;"></div>
-            <div class="scale-seg-yellow" style="width:${Math.max(0, th.yellowMax - th.redMax)}%;"></div>
-            <div class="scale-divider" style="left:${th.yellowMax}%;"></div>
-            <div class="scale-seg-green" style="width:${Math.max(0, 100 - th.yellowMax)}%;"></div>
-          </div>
-          <div class="scale-ticks">
-            <span class="scale-tick-label" style="left:${th.redMax}%;">${th.redMax}%</span>
-            <span class="scale-tick-label" style="left:${th.yellowMax}%;">${th.yellowMax}%</span>
-          </div>
-        </div>`;
-
-      let wpHtml = `<table class="detail-table"><thead><tr><th>${en?'Wk':'週'}</th><th>${t.sport}</th>${state.focusDomainsDef.map(dm=>`<th>${dm.name.length>2?dm.name.slice(0,2):dm.name}</th>`).join('')}<th class="mini-total-col">${en?'Total':'總計'}</th></tr></thead><tbody>`;
-      const weekTotalTgt = (state.settings.weeklyMinutes.sport||240) + state.focusDomainsDef.reduce((a, dm) => a + (state.settings.weeklyMinutes[dm.key]||40), 0);
-
-      weeks.forEach(w => {
-        const mins = { sport: 0 };
-        state.focusDomainsDef.forEach(dm => mins[dm.key] = 0);
-        w.days.forEach(ds => {
-          const d = state.days[ds]; if (!d) return;
-          ['sport1','sport2','sport3'].forEach(sk => { if (d[sk] && d[sk].done) mins.sport += Number(d[sk].duration)||0; });
-          if (d.focus && d.focus.done) mins[d.focus.domainKey] = (mins[d.focus.domainKey]||0) + Number(d.focus.actual||d.focus.expected||0);
-        });
-        const weekSum = mins.sport + state.focusDomainsDef.reduce((a, dm) => a + (mins[dm.key]||0), 0);
-        const wPct = weekTotalTgt ? Math.round((weekSum / weekTotalTgt) * 100) : 0;
-        const wBarColor = wPct >= th.yellowMax ? 'var(--met)' : wPct >= th.redMax ? '#D4B44A' : 'var(--miss)';
-        const wTextColor = wPct >= th.yellowMax ? 'var(--met)' : wPct >= th.redMax ? 'var(--warn)' : 'var(--miss)';
-
-        const cell = (val, tgt) => {
-          if (val === 0 && weekSum === 0) return `<td><div class="m-badge badge-empty"><span class="m-val">—</span></div></td>`;
-          const p = tgt ? Math.round((val / tgt) * 100) : 0;
-          const cls = p < th.redMax ? 'badge-red' : p < th.yellowMax ? 'badge-yellow' : 'badge-green';
-          return `<td><div class="m-badge ${cls}"><span class="m-val">${fmtDur(val)}</span><span class="m-pct">${p}%</span></div></td>`;
-        };
-        const totalCell = `<td class="mini-total-col"><div class="mini-total-wrap"><div class="mini-total-row"><div class="mini-total-pill"><div class="mini-total-fill" style="width:${Math.min(100,wPct)}%;background:${wBarColor};"></div></div><span class="mini-total-pct" style="color:${weekSum?wTextColor:'var(--muted)'};">${wPct}%</span></div><div class="mini-total-sub">${fmtDur(weekSum)}</div></div></td>`;
-        wpHtml += `<tr><td title="${w.range}">${w.label}</td>${cell(mins.sport, state.settings.weeklyMinutes.sport||240)}${state.focusDomainsDef.map(dm=>cell(mins[dm.key]||0, state.settings.weeklyMinutes[dm.key]||40)).join('')}${totalCell}</tr>`;
+      const cats = [
+        { name: tr.sport, min: sportMonth, tgt: (tm.sport || 240) * weeksCount, color: '#7B8E6E' },
+        ...state.focusDomainsDef.map(d => ({ name: d.name, min: domMonth[d.key], tgt: (tm[d.key] || 40) * weeksCount, color: d.color }))
+      ];
+      const totalMin = cats.reduce((a, b) => a + b.min, 0);
+      const r = 64, circ = 2 * Math.PI * r; let off = 0, segs = '';
+      if (!totalMin) segs = `<circle cx="85" cy="85" r="${r}" fill="none" stroke="#E5DFD5" stroke-width="22"/>`;
+      else cats.forEach(c => {
+        if (!c.min) return;
+        const dash = (c.min / totalMin) * circ;
+        segs += `<circle cx="85" cy="85" r="${r}" fill="none" stroke="${c.color}" stroke-width="22" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-off}" transform="rotate(-90 85 85)"/>`;
+        off += dash;
       });
+      document.getElementById('donutWrap').innerHTML = `<svg viewBox="0 0 170 170" width="170" height="170">${segs}</svg><div class="donut-center"><div class="donut-total">${(totalMin / 60).toFixed(1)}</div><div class="small muted">h</div></div>`;
+      document.getElementById('donutLegend').innerHTML = cats.map(c =>
+        `<div class="legend-item"><span class="legend-left"><span class="legend-swatch" style="background:${c.color}"></span>${c.name}</span><span><strong>${fmtDur(c.min)}</strong> / ${fmtDur(c.tgt)} (${Math.round((c.min / Math.max(1, c.tgt))*100)}%)</span></div>`
+      ).join('');
 
-      const totalRowColor = totalPct >= th.yellowMax ? 'var(--met)' : totalPct >= th.redMax ? '#D4B44A' : 'var(--miss)';
-      const totalRowText = totalPct >= th.yellowMax ? 'var(--met)' : totalPct >= th.redMax ? 'var(--warn)' : 'var(--miss)';
-      wpHtml += `<tr><td><strong>${en?'Sum':'合計'}</strong></td>${cats.map(c => {
-        const p = c.target ? Math.round((c.min / c.target) * 100) : 0;
-        return `<td><div class="m-badge badge-total"><span class="m-val">${fmtDur(c.min)}</span><span class="m-pct">${p}%</span></div></td>`;
-      }).join('')}<td class="mini-total-col"><div class="mini-total-wrap"><div class="mini-total-row"><div class="mini-total-pill"><div class="mini-total-fill" style="width:${Math.min(100,totalPct)}%;background:${totalRowColor};"></div></div><span class="mini-total-pct" style="color:${totalRowText};">${totalPct}%</span></div><div class="mini-total-sub">${fmtDur(totalMin)}</div></div></td></tr>`;
-      document.getElementById('monthlyWeeklyProgTable').innerHTML = wpHtml + '</tbody></table>';
-
-      document.getElementById('monthlyHabitKpi').innerHTML = state.habitsDef.map(h => {
-        const cnt = dates.filter(ds => state.days[ds]?.habits?.[h.key]).length;
-        return `<div class="anchor-stat-box"><div class="anchor-stat-title">${h.name}</div><div class="anchor-stat-val">${cnt} ${t.countUnit}</div></div>`;
+      document.getElementById('monthlyHabitSummary').innerHTML = state.habitsDef.slice(0, 6).map(h => {
+        let cnt = 0; dates.forEach(ds => { if (state.days[ds] && state.days[ds].habits && state.days[ds].habits[h.key]) cnt++; });
+        return `<div class="anchor-stat-box"><div class="anchor-stat-title">${h.name}</div><div class="anchor-stat-val">${cnt}</div><div class="anchor-stat-sub">${tr.timesUnit}</div></div>`;
       }).join('');
-      let hwHtml = `<table class="detail-table"><thead><tr><th>${en?'Wk':'週'}</th>${state.habitsDef.map(h=>`<th>${h.name}</th>`).join('')}</tr></thead><tbody>`;
-      weeks.forEach(w => {
-        hwHtml += `<tr><td title="${w.range}">${w.label}</td>${state.habitsDef.map(h=>`<td>${w.days.filter(ds=>state.days[ds]?.habits?.[h.key]).length}</td>`).join('')}</tr>`;
-      });
-      document.getElementById('monthlyHabitWeeklyTable').innerHTML = hwHtml + '</tbody></table>';
-
-      const aDefs = ['out', 'bath', 'sleep'];
-      document.getElementById('monthlyAnchorSummary').innerHTML = aDefs.map(k => {
-        let met = 0, rec = 0, sum = 0;
-        dates.forEach(ds => {
-          const st = getAnchorStatus(ds, k);
-          if (st.state === 'met' || st.state === 'miss') { rec++; if (st.state === 'met') met++; sum += hhmmToMin(st.val, k==='sleep'); }
-        });
-        return `<div class="anchor-stat-box"><div class="anchor-stat-title">${t[k]}</div><div class="anchor-stat-val">${met}/${rec}</div><div class="anchor-stat-sub">${rec?minToHHMM(sum/rec):'—'}</div></div>`;
-      }).join('');
-      let awHtml = `<table class="detail-table"><thead><tr><th>${en?'Wk':'週'}</th>${aDefs.map(k=>`<th>${t[k]}</th>`).join('')}</tr></thead><tbody>`;
-      weeks.forEach(w => {
-        awHtml += `<tr><td title="${w.range}">${w.label}</td>${aDefs.map(k => {
-          let rec = 0, sum = 0;
-          w.days.forEach(ds => {
-            const st = getAnchorStatus(ds, k);
-            if (st.state === 'met' || st.state === 'miss') { rec++; sum += hhmmToMin(st.val, k==='sleep'); }
-          });
-          return `<td>${rec?minToHHMM(sum/rec):'—'}</td>`;
+      let hmHtml = `<table class="detail-table eq-cols"><thead><tr><th>${tr.wkCol}</th>${state.habitsDef.map(h => `<th>${h.name}</th>`).join('')}</tr></thead><tbody>`;
+      weeks.forEach((w, idx) => {
+        hmHtml += `<tr><td>${idx + 1}</td>${state.habitsDef.map(h => {
+          let c = 0; w.forEach(ds => { if (state.days[ds] && state.days[ds].habits && state.days[ds].habits[h.key]) c++; });
+          return `<td>${c}</td>`;
         }).join('')}</tr>`;
       });
-      document.getElementById('monthlyAnchorWeeklyTable').innerHTML = awHtml + '</tbody></table>';
+      hmHtml += '</tbody></table>';
+      document.getElementById('habitMatrixWrap').innerHTML = hmHtml;
+
+      document.getElementById('monthlyAnchorSummary').innerHTML = state.settings.anchorsDef.slice(0, 6).map(a => {
+        let met = 0, rec = 0, sum = 0;
+        dates.forEach(ds => {
+          const st = getAnchorStatus(ds, a);
+          if (st.state === 'met' || st.state === 'miss') {
+            rec++; if (st.state === 'met') met++;
+            sum += hhmmToMin(st.val, a.isSleep);
+          }
+        });
+        return `<div class="anchor-stat-box"><div class="anchor-stat-title">${a.label}</div><div class="anchor-stat-val">${met}/${rec}</div><div class="anchor-stat-sub">${rec ? minToHHMM(sum / rec) : '—'}</div></div>`;
+      }).join('');
+      let amHtml = `<table class="detail-table eq-cols"><thead><tr><th>${tr.wkCol}</th>${state.settings.anchorsDef.map(a => `<th>${a.label}</th>`).join('')}</tr></thead><tbody>`;
+      weeks.forEach((w, idx) => {
+        amHtml += `<tr><td>${idx + 1}</td>${state.settings.anchorsDef.map(a => {
+          let mC = 0, rC = 0;
+          w.forEach(ds => {
+            const st = getAnchorStatus(ds, a);
+            if (st.state === 'met' || st.state === 'miss') { rC++; if (st.state === 'met') mC++; }
+          });
+          return `<td>${mC}/${rC}</td>`;
+        }).join('')}</tr>`;
+      });
+      amHtml += '</tbody></table>';
+      document.getElementById('anchorMatrixWrap').innerHTML = amHtml;
     }
 
-    /* Page 3: Details */
+    // Page 3: Daily Details
     function setDetailTab(tab) { state.detailTab = tab; saveState(); renderDetails(); }
     function renderDetails() {
-      const t = T();
-      const en = getLang() === 'en';
+      const tr = t();
       const [y, m] = state.monthYear.split('-').map(Number);
-      document.getElementById('detailsHeroTitle').textContent = t.detailsTitle;
-      document.getElementById('detailsHeroSub').textContent = t.detailsSub;
-      document.getElementById('monthLabelDetails').textContent = `${y} / ${m}`;
-      document.getElementById('detTabHabits').textContent = t.detHabits;
-      document.getElementById('detTabAnchors').textContent = t.detAnchors;
-      document.getElementById('detTabArea').textContent = t.detArea;
-      const btns = document.querySelectorAll('#detailSegTabs .seg-btn');
-      ['habits','anchors','activities'].forEach((k,i) => btns[i].classList.toggle('active', state.detailTab === k));
-
+      document.getElementById('monthLabelDetails').textContent = `${y} / ${String(m).padStart(2, '0')}`;
+      document.getElementById('dTabHabits').classList.toggle('active', state.detailTab === 'habits');
+      document.getElementById('dTabAnchors').classList.toggle('active', state.detailTab === 'anchors');
+      document.getElementById('dTabActivities').classList.toggle('active', state.detailTab === 'activities');
       const dates = getMonthDates(state.monthYear);
       let html = '';
+
       if (state.detailTab === 'habits') {
-        html = `<table class="detail-table eq-cols"><thead><tr><th>${en?'Date':'日期'}</th>${state.habitsDef.map(h=>`<th>${h.name}</th>`).join('')}</tr></thead><tbody>`;
+        html = `<table class="detail-table eq-cols"><thead><tr><th>${tr.dateCol}</th>${state.habitsDef.map(h => `<th>${h.name}</th>`).join('')}</tr></thead><tbody>`;
         dates.forEach(ds => {
-          const isHol = isWeekend(ds) || state.days[ds]?.workStatus === 'off';
-          html += `<tr><td class="${isHol?'text-holiday':''}">${shortMD(ds)}</td>${state.habitsDef.map(h=>`<td class="${state.days[ds]?.habits?.[h.key]?'text-met':'text-rest'}">${state.days[ds]?.habits?.[h.key]?'✓':'—'}</td>`).join('')}</tr>`;
+          const wd = getIsoWeekday(ds);
+          const h = (state.days[ds] && state.days[ds].habits) || {};
+          html += `<tr><td class="${wd >= 6 ? 'text-holiday' : ''}">${shortMD(ds)}</td>${state.habitsDef.map(hb => `<td class="${h[hb.key] ? 'text-met' : 'text-rest'}">${h[hb.key] ? '✓' : '—'}</td>`).join('')}</tr>`;
         });
+        html += '</tbody></table>';
       } else if (state.detailTab === 'anchors') {
-        html = `<table class="detail-table eq-cols"><thead><tr><th>${en?'Date':'日期'}</th><th>${t.out}</th><th>${t.bath}</th><th>${t.sleep}</th></tr></thead><tbody>`;
+        html = `<table class="detail-table eq-cols"><thead><tr><th>${tr.dateCol}</th>${state.settings.anchorsDef.map(a => `<th>${a.label}</th>`).join('')}</tr></thead><tbody>`;
         dates.forEach(ds => {
-          const isHol = isWeekend(ds) || state.days[ds]?.workStatus === 'off';
-          const cls = st => st.state==='met'?'text-met':st.state==='miss'?'text-miss':'text-rest';
-          const o = getAnchorStatus(ds,'out'), b = getAnchorStatus(ds,'bath'), s = getAnchorStatus(ds,'sleep');
-          html += `<tr><td class="${isHol?'text-holiday':''}">${shortMD(ds)}</td><td class="${cls(o)}">${o.label}</td><td class="${cls(b)}">${b.label}</td><td class="${cls(s)}">${s.label}</td></tr>`;
+          const wd = getIsoWeekday(ds);
+          html += `<tr><td class="${wd >= 6 ? 'text-holiday' : ''}">${shortMD(ds)}</td>${state.settings.anchorsDef.map(a => {
+            const st = getAnchorStatus(ds, a);
+            const cls = st.state === 'met' ? 'text-met' : st.state === 'miss' ? 'text-miss' : 'text-rest';
+            return `<td class="${cls}">${st.label}</td>`;
+          }).join('')}</tr>`;
         });
+        html += '</tbody></table>';
       } else {
-        html = `<table class="detail-table eq-cols"><thead><tr><th>${en?'Date':'日期'}</th><th>${t.sport}</th><th>${t.todayFocus}</th></tr></thead><tbody>`;
+        html = `<table class="detail-table eq-cols"><thead><tr><th>${tr.dateCol}</th><th>${tr.sport}</th><th>${tr.focusRow}</th></tr></thead><tbody>`;
         dates.forEach(ds => {
+          const wd = getIsoWeekday(ds);
           const d = state.days[ds];
-          const isHol = isWeekend(ds) || d?.workStatus === 'off';
-          const sps = d ? ['sport1','sport2','sport3'].filter(k=>d[k]&&d[k].done).map(k=>`${d[k].type} ${d[k].duration}${t.minUnit}`) : [];
-          const dm = d?.focus?.done ? state.focusDomainsDef.find(x=>x.key===d.focus.domainKey) : null;
-          const ft = dm ? `${dm.name} ${d.focus.actual||d.focus.expected}${t.minUnit}` : '—';
-          html += `<tr><td class="${isHol?'text-holiday':''}">${shortMD(ds)}</td><td>${sps.join(', ')||'—'}</td><td>${ft}</td></tr>`;
+          const sps = [];
+          if (d) for (let s = 1; s <= 3; s++) { if (d['sport' + s] && d['sport' + s].done) sps.push(`${d['sport' + s].type} ${fmtDur(d['sport' + s].duration)}`); }
+          const fc = d && d.focus && d.focus.done ? `${d.focus.title || ''} ${fmtDur(d.focus.actual || d.focus.expected)}` : '—';
+          html += `<tr><td class="${wd >= 6 ? 'text-holiday' : ''}">${shortMD(ds)}</td><td class="${sps.length ? '' : 'text-rest'}">${sps.length ? sps.join(', ') : '—'}</td><td class="${fc !== '—' ? '' : 'text-rest'}">${fc}</td></tr>`;
         });
+        html += '</tbody></table>';
       }
-      document.getElementById('detailTableWrap').innerHTML = html + '</tbody></table>';
+      document.getElementById('detailTableWrap').innerHTML = html;
     }
 
-    /* Page 4: Library */
+    // Page 4: Library
+    function setLibFilter(f) { state.libFilter = f; saveState(); renderLibrary(); }
     function renderLibrary() {
-      const t = T();
-      document.getElementById('libHeroTitle').textContent = t.libTitle;
-      document.getElementById('libHeroSub').textContent = t.libSub;
-      document.getElementById('libAddBtn').textContent = t.addItem;
-      const fs = ['active','waiting','archive','all'];
-      document.getElementById('libFilterRow').innerHTML = fs.map(f =>
-        `<button class="filter-pill ${state.libFilter===f?'active':''}" onclick="state.libFilter='${f}';saveState();renderLibrary();">${f==='all'?t.all:t.libStatus[f]}</button>`
+      const fMap = [{ k: 'active', n: 'Active' }, { k: 'waiting', n: 'Waiting' }, { k: 'archive', n: 'Archive' }, { k: 'all', n: t().all }];
+      document.getElementById('libFilterRow').innerHTML = fMap.map(f =>
+        `<button class="filter-pill ${state.libFilter === f.k ? 'active' : ''}" onclick="setLibFilter('${f.k}')">${f.n}</button>`
       ).join('');
-
-      const container = document.getElementById('libraryContainer');
-      const html = state.focusDomainsDef.map(dm => {
-        const items = state.library.filter(x => x.domainKey === dm.key && (state.libFilter === 'all' || x.status === state.libFilter));
-        if (!items.length) return '';
-        const activeCount = items.filter(x => x.status === 'active').length;
-        return `
-          <div class="card">
-            <div class="card-title-row">
-              <h2 class="card-title"><span class="legend-swatch" style="background:${dm.color}"></span>${dm.name}</h2>
-              <span class="small muted">${activeCount} ${t.libStatus.active}</span>
+      const items = state.library.filter(it => state.libFilter === 'all' || it.status === state.libFilter);
+      document.getElementById('libraryContainer').innerHTML = state.focusDomainsDef.map(dom => {
+        const list = items.filter(x => x.domainKey === dom.key);
+        if (!list.length) return '';
+        return `<div class="card"><div class="card-title-row"><h2 class="card-title"><span class="legend-swatch" style="background:${dom.color}"></span>${dom.name}</h2><span class="small muted">${list.length}</span></div>${list.map(it => `
+          <div class="lib-item">
+            <div class="lib-item-main" onclick="openLibraryModal('${it.id}')">
+              <div class="lib-item-title">${it.title}</div>
+              <div class="lib-item-meta">${fmtDur(it.duration)}</div>
             </div>
-            ${items.map(it => `
-              <div class="lib-item">
-                <div class="lib-item-main" onclick="openLibraryModal('${it.id}')">
-                  <div class="lib-item-title">${it.title}</div>
-                  <div class="lib-item-meta">${it.duration}${t.minUnit}</div>
-                </div>
-                <button class="status-toggle-btn ${it.status==='active'?'active':''}" onclick="cycleLibStatus('${it.id}')">${t.libStatus[it.status]||t.libStatus.active}</button>
-              </div>
-            `).join('')}
-          </div>`;
-      }).join('');
-
-      container.innerHTML = html || `<div class="card small muted" style="text-align:center;">—</div>`;
-    }
-
-    function cycleLibStatus(id) {
-      const it = state.library.find(x => x.id === id); if (!it) return;
-      const order = ['active','waiting','archive'];
-      it.status = order[(order.indexOf(it.status)+1)%3];
-      saveState(); renderLibrary();
+            <span class="small muted">${it.status}</span>
+          </div>
+        `).join('')}</div>`;
+      }).join('') || `<div class="card small muted" style="text-align:center;">—</div>`;
     }
     function openLibraryModal(id) {
-      const en = getLang() === 'en';
-      const it = id ? state.library.find(x => x.id === id) : { id:'', title:'', domainKey: state.focusDomainsDef[0]?.key||'study', duration:20, status:'active' };
-      openModal(id ? (en?'Edit Item':'編輯項目') : T().addItem, `
-        <div class="form-field"><label>${en?'Title':'項目名稱'}</label><input id="lmTitle" class="input" value="${it.title}" /></div>
+      const ex = id ? state.library.find(x => x.id === id) : null;
+      const it = ex || { id: '', title: '', domainKey: state.focusDomainsDef[0].key, duration: 20, status: 'active' };
+      openModal(ex ? 'Edit Item' : t().addBtn, `
+        <div class="form-field"><label>Name</label><input type="text" id="lmTitle" class="input" value="${it.title}" /></div>
         <div class="form-grid">
-          <div class="form-field"><label>${T().todayFocus}</label><select id="lmDom" class="select">${state.focusDomainsDef.map(dm=>`<option value="${dm.key}" ${it.domainKey===dm.key?'selected':''}>${dm.name}</option>`).join('')}</select></div>
-          <div class="form-field"><label>${en?'Default (min)':'預設分鐘'}</label><input id="lmDur" type="number" class="input" value="${it.duration||20}" /></div>
+          <div class="form-field"><label>Category</label><select id="lmDom" class="select">${state.focusDomainsDef.map(d => `<option value="${d.key}" ${it.domainKey === d.key ? 'selected' : ''}>${d.name}</option>`).join('')}</select></div>
+          <div class="form-field"><label>Minutes</label><input type="number" id="lmDur" class="input" value="${it.duration}" /></div>
         </div>
-        <div class="form-field"><label>${en?'Status':'狀態'}</label>
-          <select id="lmStatus" class="select">
-            <option value="active" ${it.status==='active'?'selected':''}>${T().libStatus.active}</option>
-            <option value="waiting" ${it.status==='waiting'?'selected':''}>${T().libStatus.waiting}</option>
-            <option value="archive" ${it.status==='archive'?'selected':''}>${T().libStatus.archive}</option>
-          </select>
-        </div>
+        <div class="form-field"><label>Status</label><select id="lmStat" class="select"><option value="active" ${it.status==='active'?'selected':''}>Active</option><option value="waiting" ${it.status==='waiting'?'selected':''}>Waiting</option><option value="archive" ${it.status==='archive'?'selected':''}>Archive</option></select></div>
         <div class="modal-actions">
-          ${id?`<button class="btn btn-danger" onclick="state.library=state.library.filter(x=>x.id!=='${id}');saveState();closeModal();renderLibrary();">${en?'Delete':'刪除'}</button>`:'<span></span>'}
-          <button class="btn btn-primary" onclick="saveLib('${id||''}')">${en?'Save':'儲存'}</button>
-        </div>`);
+          ${ex ? `<button class="btn btn-danger" onclick="delLib('${ex.id}')">${t().del}</button>` : '<span></span>'}
+          <button class="btn btn-primary" onclick="saveLib('${it.id}')">${t().save}</button>
+        </div>
+      `);
     }
     function saveLib(id) {
       const title = document.getElementById('lmTitle').value.trim(); if (!title) return;
-      const obj = {
-        id: id || 'l'+Date.now(),
-        title,
-        domainKey: document.getElementById('lmDom').value,
-        duration: Number(document.getElementById('lmDur').value)||20,
-        status: document.getElementById('lmStatus').value
-      };
-      if (id) { const i = state.library.findIndex(x => x.id === id); if (i>=0) state.library[i] = obj; }
+      const obj = { id: id || 'l' + Date.now(), title, domainKey: document.getElementById('lmDom').value, duration: Number(document.getElementById('lmDur').value) || 20, status: document.getElementById('lmStat').value };
+      if (id) { const i = state.library.findIndex(x => x.id === id); if (i >= 0) state.library[i] = obj; }
       else state.library.push(obj);
       saveState(); closeModal(); renderLibrary();
     }
+    function delLib(id) { state.library = state.library.filter(x => x.id !== id); saveState(); closeModal(); renderLibrary(); }
 
-    /* Page 5: Settings */
+    // Page 5: Settings
+    function changeLang(l) { state.lang = l; saveState(); applyLang(); renderCurrentPage(); }
+    function updateSportSlots(v) { state.settings.sportSlots = Number(v); saveState(); }
+    function updateStartDate(v) { state.settings.startDate = v; saveState(); showToast(t().saved); }
+    function updateThreshold(k, v) { state.settings.thresholds[k] = Number(v); saveState(); }
+
     function renderSettings() {
-      const en = getLang() === 'en';
-      document.getElementById('setHeroTitle').textContent = T().setTitle;
-      document.getElementById('setHeroSub').textContent = T().setSub;
-      document.getElementById('setLangHeading').textContent = en ? 'General' : '一般設定';
-      document.getElementById('setLangLabel').textContent = en ? 'Language' : '語言';
-      document.getElementById('setSportSlotsLabel').textContent = en ? 'Daily Sport Slots' : '每日運動欄數量';
-      document.getElementById('setStartDateLabel').textContent = en ? 'Start Record Date' : '開始紀錄日期';
-      document.getElementById('setThresholdHeading').textContent = en ? 'Progress Color Scale (%)' : '達標顏色標準（%）';
-      document.getElementById('setFocusHeading').textContent = en ? 'Manage Focus Categories' : '管理今日重點分類';
-      document.getElementById('btnAddFocus').textContent = en ? '+ Add Category' : '＋ 新增分類';
-      document.getElementById('setHabitHeading').textContent = en ? 'Manage Habits' : '管理微習慣分類';
-      document.getElementById('btnAddHabit').textContent = en ? '+ Add Habit' : '＋ 新增習慣';
-      document.getElementById('setSportHeading').textContent = en ? 'Manage Sports' : '管理運動分類';
-      document.getElementById('btnAddSport').textContent = en ? '+ Add Sport' : '＋ 新增運動';
-      document.getElementById('setTimelineHeading').textContent = en ? 'Manage Workday Timeline' : '管理「上班日的一天」時間線';
-      document.getElementById('btnAddNode').textContent = en ? '+ Add Node' : '＋ 新增節點';
-      document.getElementById('setAnchorHeading').textContent = en ? 'Target Routine Times' : '作息目標時間';
-      document.getElementById('setSyncHeading').textContent = en ? 'Google Sheets Sync' : 'Google Sheets 雲端同步';
-      document.getElementById('setSyncUrlLabel').textContent = en ? 'Apps Script Web App URL' : 'Apps Script 網址';
-      document.getElementById('setSyncKeyLabel').textContent = en ? 'Sync Key (optional)' : '同步金鑰（選填）';
-      document.getElementById('syncKeyInput').placeholder = en ? 'Enter your secret key' : '輸入你的金鑰';
-      document.getElementById('btnSyncSave').textContent = en ? 'Save & Pull' : '儲存並拉取同步';
-      document.getElementById('btnSyncPull').textContent = en ? 'Pull Now' : '立即拉取';
-      document.getElementById('setBackupHeading').textContent = en ? 'Backup & Restore' : '資料備份與還原';
-      document.getElementById('btnExport').textContent = en ? 'Export JSON' : '匯出 JSON 備份';
-      document.getElementById('btnImport').textContent = en ? 'Import JSON' : '匯入 JSON 備份';
-      document.getElementById('btnReset').textContent = en ? 'Reset Demo Data' : '重設示範資料';
-
-      document.getElementById('langSelect').value = getLang();
-      document.getElementById('sportSlotsSelect').value = String(state.settings.sportSlots ?? 2);
-      document.getElementById('startDateInput').value = state.settings.startDate || '2026-12-14';
-      document.getElementById('syncUrlInput').value = syncConfig.url || '';
-      document.getElementById('syncKeyInput').value = syncConfig.key || '';
+      const tr = t();
+      document.getElementById('setLangSelect').value = state.lang || 'zh';
+      document.getElementById('setSportSlots').value = String(state.settings.sportSlots || 2);
+      document.getElementById('setStartDate').value = state.settings.startDate || '2026-12-14';
 
       const th = state.settings.thresholds || { redMax: 40, yellowMax: 80 };
       document.getElementById('thresholdForm').innerHTML = `
-        <div class="form-field"><label>${en?'Low < (%)':'未達標 < (%)'}</label><input type="number" class="input" value="${th.redMax}" onchange="state.settings.thresholds.redMax=Number(this.value)||40;saveState();" /></div>
-        <div class="form-field"><label>${en?'Mid < (%)':'接近達標 < (%)'}</label><input type="number" class="input" value="${th.yellowMax}" onchange="state.settings.thresholds.yellowMax=Number(this.value)||80;saveState();" /></div>`;
+        <div class="form-grid">
+          <div class="form-field"><label>${tr.lowMax}</label><input type="number" class="input" value="${th.redMax}" onchange="updateThreshold('redMax',this.value)" /></div>
+          <div class="form-field"><label>${tr.midMax}</label><input type="number" class="input" value="${th.yellowMax}" onchange="updateThreshold('yellowMax',this.value)" /></div>
+        </div>
+      `;
 
-      const wm = state.settings.weeklyMinutes;
-      document.getElementById('manageFocusList').innerHTML = `
-        <div class="set-head-focus set-head-bar">
-          <span>${en?'Category':'分類名稱'}</span><span style="text-align:center;">${en?'Color':'顏色'}</span>
-          <span style="text-align:center;">${en?'Min/wk':'每週(分)'}</span><span style="text-align:center;">${en?'Del':'刪'}</span>
-        </div>` + state.focusDomainsDef.map((dm, idx) => `
-        <div class="set-row-card set-row-focus">
-          <input type="text" class="input" value="${dm.name}" onchange="state.focusDomainsDef[${idx}].name=this.value.trim()||state.focusDomainsDef[${idx}].name;saveState();" />
-          <input type="color" class="color-picker" value="${dm.color}" onchange="state.focusDomainsDef[${idx}].color=this.value;saveState();" />
-          <input type="number" min="0" step="5" class="input" style="text-align:center;" value="${wm[dm.key]||40}" onchange="state.settings.weeklyMinutes['${dm.key}']=Number(this.value)||0;saveState();" />
-          <button class="del-circle-btn" onclick="state.focusDomainsDef.splice(${idx},1);saveState();renderSettings();">✕</button>
-        </div>`).join('');
+      document.getElementById('manageFocusList').innerHTML =
+        `<div class="setting-col-head setting-row-grid"><span>${tr.colCat}</span><span>${tr.colColor}</span><span>${tr.colMinWk}</span><span>${tr.colDel}</span></div>` +
+        state.focusDomainsDef.map((d, i) => `
+          <div class="setting-row"><div class="setting-row-grid">
+            <input type="text" class="input" value="${d.name}" onchange="state.focusDomainsDef[${i}].name=this.value;saveState()" />
+            <input type="color" value="${d.color}" onchange="state.focusDomainsDef[${i}].color=this.value;saveState()" />
+            <input type="number" class="input" value="${state.settings.weeklyMinutes[d.key] || 40}" onchange="state.settings.weeklyMinutes['${d.key}']=Number(this.value);saveState()" />
+            <button class="del-icon-btn" onclick="state.focusDomainsDef.splice(${i},1);saveState();renderSettings()">×</button>
+          </div></div>
+        `).join('');
 
-      document.getElementById('manageHabitList').innerHTML = `
-        <div class="set-head-focus set-head-bar">
-          <span>${en?'Habit':'習慣名稱'}</span><span style="text-align:center;">${en?'Color':'顏色'}</span>
-          <span style="text-align:center;">${en?'x/wk':'目標(次)'}</span><span style="text-align:center;">${en?'Del':'刪'}</span>
-        </div>` + state.habitsDef.map((h, idx) => `
-        <div class="set-row-card set-row-focus">
-          <input type="text" class="input" value="${h.name}" onchange="state.habitsDef[${idx}].name=this.value.trim()||state.habitsDef[${idx}].name;saveState();" />
-          <input type="color" class="color-picker" value="${h.color||'#C9B266'}" onchange="state.habitsDef[${idx}].color=this.value;saveState();" />
-          <input type="number" min="0" class="input" style="text-align:center;" value="${state.settings.weeklyCounts[h.key]||5}" onchange="state.settings.weeklyCounts['${h.key}']=Number(this.value)||0;saveState();" />
-          <button class="del-circle-btn" onclick="state.habitsDef.splice(${idx},1);saveState();renderSettings();">✕</button>
-        </div>`).join('');
+      document.getElementById('manageHabitList').innerHTML =
+        `<div class="setting-col-head setting-row-grid"><span>${tr.colHabit}</span><span>${tr.colColor}</span><span>${tr.colCntWk}</span><span>${tr.colDel}</span></div>` +
+        state.habitsDef.map((h, i) => `
+          <div class="setting-row"><div class="setting-row-grid">
+            <input type="text" class="input" value="${h.name}" onchange="state.habitsDef[${i}].name=this.value;saveState()" />
+            <input type="color" value="${h.color}" onchange="state.habitsDef[${i}].color=this.value;saveState()" />
+            <input type="number" class="input" value="${state.settings.weeklyCounts[h.key] || 5}" onchange="state.settings.weeklyCounts['${h.key}']=Number(this.value);saveState()" />
+            <button class="del-icon-btn" onclick="state.habitsDef.splice(${i},1);saveState();renderSettings()">×</button>
+          </div></div>
+        `).join('');
 
-      document.getElementById('manageSportList').innerHTML = `
-        <div class="set-head-sport set-head-bar">
-          <span>${en?'Sport':'運動名稱'}</span><span style="text-align:center;">${en?'Min':'預設(分)'}</span><span style="text-align:center;">${en?'Del':'刪'}</span>
-        </div>` + state.sportsDef.map((sp, idx) => `
-        <div class="set-row-card set-row-sport">
-          <input type="text" class="input" value="${sp.name}" onchange="state.sportsDef[${idx}].name=this.value.trim()||state.sportsDef[${idx}].name;saveState();" />
-          <input type="number" min="5" step="5" class="input" style="text-align:center;" value="${sp.defaultMin||60}" onchange="state.sportsDef[${idx}].defaultMin=Number(this.value)||30;saveState();" />
-          <button class="del-circle-btn" onclick="state.sportsDef.splice(${idx},1);saveState();renderSettings();">✕</button>
-        </div>`).join('');
+      document.getElementById('manageSportList').innerHTML =
+        `<div class="setting-col-head setting-row-sport"><span>${tr.colSport}</span><span>${tr.colMin}</span><span>${tr.colDel}</span></div>` +
+        state.sportsDef.map((s, i) => `
+          <div class="setting-row"><div class="setting-row-sport">
+            <input type="text" class="input" value="${s.name}" onchange="state.sportsDef[${i}].name=this.value;saveState()" />
+            <input type="number" class="input" value="${s.defaultMin}" onchange="state.sportsDef[${i}].defaultMin=Number(this.value);saveState()" />
+            <button class="del-icon-btn" onclick="state.sportsDef.splice(${i},1);saveState();renderSettings()">×</button>
+          </div></div>
+        `).join('');
 
-      document.getElementById('manageTimelineList').innerHTML = `
-        <div class="set-head-tl set-head-bar">
-          <span>${en?'Time':'時間'}</span><span>${en?'Activity':'活動'}</span><span style="text-align:center;">${en?'Color':'顏色'}</span><span style="text-align:center;">${en?'Del':'刪'}</span>
-        </div>` + (state.settings.timelineNodes||[]).map((nd, idx) => `
-        <div class="set-row-card set-row-tl">
-          <input type="time" class="input" style="padding:0 2px;font-size:12px;" value="${nd.time}" onchange="state.settings.timelineNodes[${idx}].time=this.value;saveState();" />
-          <input type="text" class="input" value="${nd.label}" onchange="state.settings.timelineNodes[${idx}].label=this.value.trim()||nd.label;saveState();" />
-          <input type="color" class="color-picker" value="${nd.color||'#7B8E6E'}" onchange="state.settings.timelineNodes[${idx}].color=this.value;saveState();" />
-          <button class="del-circle-btn" onclick="state.settings.timelineNodes.splice(${idx},1);saveState();renderSettings();">✕</button>
-        </div>`).join('');
+      document.getElementById('manageTimelineList').innerHTML =
+        `<div class="setting-col-head setting-row-tl"><span>${tr.colAct}</span><span>${tr.colTime}</span><span>${tr.colColor}</span><span>${tr.colDel}</span></div>` +
+        state.settings.timelineNodes.map((n, i) => `
+          <div class="setting-row"><div class="setting-row-tl">
+            <input type="text" class="input" value="${n.label}" onchange="state.settings.timelineNodes[${i}].label=this.value;saveState()" />
+            <input type="time" class="input" value="${n.time}" onchange="state.settings.timelineNodes[${i}].time=this.value;saveState()" />
+            <input type="color" value="${n.color}" onchange="state.settings.timelineNodes[${i}].color=this.value;saveState()" />
+            <button class="del-icon-btn" onclick="state.settings.timelineNodes.splice(${i},1);saveState();renderSettings()">×</button>
+          </div></div>
+        `).join('');
 
-      const a = state.settings.anchors;
-      document.getElementById('anchorTargetsForm').innerHTML = [
-        { k: 'outWeekday', l: en?'Weekday Leave':'平日出門目標' },
-        { k: 'bath', l: en?'Bath':'每日洗澡目標' },
-        { k: 'sleepWeekday', l: en?'Weekday Sleep':'平日睡覺目標' },
-        { k: 'sleepWeekend', l: en?'Weekend Sleep':'假日睡覺目標' }
-      ].map(f => `<div class="form-field"><label>${f.l}</label><input type="time" class="input" value="${a[f.k]}" onchange="state.settings.anchors['${f.k}']=this.value;saveState();" /></div>`).join('');
+      document.getElementById('tlQuickPickRow').innerHTML = state.settings.timelineNodes.map((n, i) => {
+        const exists = state.settings.anchorsDef.some(a => a.label === n.label);
+        return `<button class="tl-quick-chip ${exists ? 'active' : ''}" onclick="toggleTimelineAnchor(${i})">${exists ? '✓ ' : '+ '}${n.label} (${n.time})</button>`;
+      }).join('');
+
+      document.getElementById('manageAnchorsList').innerHTML =
+        `<div class="setting-col-anchor"><span>${tr.colLabel}</span><span>${tr.colTarget}</span><span>${tr.colWkGoal}</span><span>${tr.colColor}</span><span>${tr.colDel}</span></div>` +
+        state.settings.anchorsDef.map((a, i) => `
+          <div class="anchor-cfg-card">
+            <div class="anchor-cfg-top">
+              <input type="text" class="input" value="${a.label}" onchange="state.settings.anchorsDef[${i}].label=this.value;saveState()" />
+              <input type="time" class="input" value="${a.targetTime}" onchange="state.settings.anchorsDef[${i}].targetTime=this.value;saveState()" />
+              <input type="number" min="1" max="7" class="input" style="text-align:center;" title="${tr.weeklyTgt}" value="${a.weeklyTarget || 5}" onchange="state.settings.anchorsDef[${i}].weeklyTarget=Number(this.value);saveState()" />
+              <input type="color" value="${a.color || '#C9B266'}" onchange="state.settings.anchorsDef[${i}].color=this.value;saveState()" />
+              <button class="del-icon-btn" onclick="state.settings.anchorsDef.splice(${i},1);saveState();renderSettings()">×</button>
+            </div>
+            <div class="anchor-cfg-days">
+              <div class="wd-toggle-group">
+                ${tr.weekdays.map((wdLabel, idx) => {
+                  const wdNum = idx + 1;
+                  const isOn = (a.activeDays || [1,2,3,4,5,6,7]).includes(wdNum);
+                  return `<button class="wd-toggle-btn ${isOn ? 'active' : ''}" onclick="toggleAnchorWeekday(${i},${wdNum})">${wdLabel}</button>`;
+                }).join('')}
+              </div>
+              <label class="small muted" style="display:flex;align-items:center;gap:4px;">
+                <input type="checkbox" ${a.isSleep ? 'checked' : ''} onchange="state.settings.anchorsDef[${i}].isSleep=this.checked;saveState()" />
+                <span>00:00–06:00</span>
+              </label>
+            </div>
+          </div>
+        `).join('');
+
+      const cfg = getSyncCfg();
+      document.getElementById('syncUrlInput').value = cfg.url || '';
+      document.getElementById('syncKeyInput').value = cfg.key || '';
     }
 
-    function addFocusDomain() {
-      const k = 'dom_' + Date.now();
-      state.focusDomainsDef.push({ key: k, name: getLang()==='en'?'New':'新分類', color: '#7B8E6E' });
+    function addFocusDef() {
+      const k = 'd_' + Date.now();
+      state.focusDomainsDef.push({ key: k, name: 'New', color: '#7B8E6E' });
       state.settings.weeklyMinutes[k] = 40;
       saveState(); renderSettings();
     }
     function addHabitDef() {
-      const k = 'hab_' + Date.now();
-      state.habitsDef.push({ key: k, name: getLang()==='en'?'New':'新習慣', color: '#C9B266' });
+      const k = 'h_' + Date.now();
+      state.habitsDef.push({ key: k, name: 'New', color: '#C9B266' });
       state.settings.weeklyCounts[k] = 5;
       saveState(); renderSettings();
     }
     function addSportDef() {
-      state.sportsDef.push({ name: getLang()==='en'?'New':'新運動', defaultMin: 30 });
+      state.sportsDef.push({ name: 'New', defaultMin: 30 });
       saveState(); renderSettings();
     }
     function addTimelineNode() {
-      state.settings.timelineNodes.push({ time: '20:00', label: getLang()==='en'?'Activity':'新活動', color: '#6F8BA4' });
+      state.settings.timelineNodes.push({ time: '12:00', label: 'Node', color: '#6F8BA4' });
+      saveState(); renderSettings();
+    }
+    function addAnchorDef() {
+      state.settings.anchorsDef.push({
+        id: 'a_' + Date.now(), label: 'New', targetTime: '09:00',
+        activeDays: [1, 2, 3, 4, 5], weeklyTarget: 5, isSleep: false, color: '#C9B266'
+      });
+      saveState(); renderSettings();
+    }
+    function toggleTimelineAnchor(tlIdx) {
+      const node = state.settings.timelineNodes[tlIdx];
+      if (!node) return;
+      const existIdx = state.settings.anchorsDef.findIndex(a => a.label === node.label);
+      if (existIdx >= 0) {
+        state.settings.anchorsDef.splice(existIdx, 1);
+      } else {
+        state.settings.anchorsDef.push({
+          id: 'a_' + Date.now(), label: node.label, targetTime: node.time,
+          activeDays: [1, 2, 3, 4, 5, 6, 7], weeklyTarget: 5, isSleep: node.time.startsWith('0'), color: node.color || '#C9B266'
+        });
+      }
+      saveState(); renderSettings();
+    }
+    function toggleAnchorWeekday(anchorIdx, wdNum) {
+      const a = state.settings.anchorsDef[anchorIdx];
+      if (!a) return;
+      if (!Array.isArray(a.activeDays)) a.activeDays = [1, 2, 3, 4, 5, 6, 7];
+      const pos = a.activeDays.indexOf(wdNum);
+      if (pos >= 0) a.activeDays.splice(pos, 1);
+      else a.activeDays.push(wdNum);
+      a.activeDays.sort((x, y) => x - y);
       saveState(); renderSettings();
     }
 
-    function saveSyncConfig() {
-      syncConfig = { url: document.getElementById('syncUrlInput').value.trim(), key: document.getElementById('syncKeyInput').value.trim() };
-      localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
-      pullFromCloud(false);
-    }
-    function pullFromCloud(silent = false) {
-      if (!syncConfig.url) return;
-      const sep = syncConfig.url.includes('?') ? '&' : '?';
-      const u = `${syncConfig.url}${sep}key=${encodeURIComponent(syncConfig.key || '')}&_t=${Date.now()}`;
-      fetch(u, { cache: 'no-store' })
-        .then(r => r.json())
-        .then(d => {
-          if (d && d.error) {
-            if (!silent) showToast(getLang() === 'en' ? 'Sync Error: ' + d.error : '同步失敗：' + (d.error === 'Unauthorized' ? '金鑰唔啱' : d.error));
-            return;
-          }
-          if (d && d.days) {
-            state = d;
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-            switchPage(state.activePage || 'weekly');
-            if (!silent) showToast(getLang() === 'en' ? 'Synced!' : '已從雲端同步');
-          } else if (!silent) {
-            showToast(getLang() === 'en' ? 'Cloud is empty' : '雲端暫無資料');
-          }
-        })
-        .catch(() => {
-          if (!silent) showToast(getLang() === 'en' ? 'Sync error' : '連線失敗，請檢查網址');
-        });
-    }
-
+    // Backup
     function exportData() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `slow_living_backup_${getTodayStr()}.json`; a.click();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `weekly_plan_${getTodayStr()}.json`; a.click();
+      URL.revokeObjectURL(url); showToast(t().saved);
     }
     function importData(e) {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = () => { try { const p = JSON.parse(r.result); if (p && p.days) { state = p; saveState(); switchPage('weekly'); showToast(getLang()==='en'?'Imported':'已匯入'); } } catch (err) {} };
+      r.onload = () => {
+        try {
+          const p = JSON.parse(r.result);
+          if (p && p.days) { state = migrateState(p); saveState(); applyLang(); renderCurrentPage(); showToast(t().saved); }
+        } catch (err) {}
+      };
       r.readAsText(f); e.target.value = '';
     }
     function confirmResetData() {
-      state = getDefaultState(); saveState(); switchPage('weekly'); showToast(getLang()==='en'?'Reset':'已重設');
+      openModal(t().resetDemo, `<div class="modal-actions"><button class="btn btn-soft" onclick="closeModal()">${t().cancel}</button><button class="btn btn-danger" onclick="resetData()">${t().resetDemo}</button></div>`);
     }
+    function resetData() { state = getDefaultState(); saveState(); closeModal(); applyLang(); switchPage('weekly'); }
 
-    switchPage(state.activePage || 'weekly');
-    if (syncConfig.url) {
-      pullFromCloud(true);
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') pullFromCloud(true);
-      });
-    }
+    // Init
+    handleUrlLog();
+    applyLang();
+    renderCurrentPage();
+    if (getSyncCfg().url) pullFromCloud(false);
   </script>
 </body>
 </html>
