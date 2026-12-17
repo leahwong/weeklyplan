@@ -77,6 +77,18 @@
       margin: 0 auto;
     }
 
+    .form-grid-2 input[type="time"],
+    .form-grid-2 input[type="date"] {
+      justify-content: flex-start;
+      text-align: left;
+      padding: 0 10px;
+    }
+    .form-grid-2 input[type="time"]::-webkit-date-and-time-value,
+    .form-grid-2 input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
+      margin: 0;
+    }
+
     .container { max-width: 960px; margin: 0 auto; padding: 14px 12px; }
     @media (min-width: 768px) { .container { padding: 20px; } }
 
@@ -457,6 +469,10 @@
     .lib-item-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     /* Balanced Settings Tables (Responsive Mobile + Desktop) */
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (min-width: 640px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; gap: 12px; }
+    }
     .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-grid-3 > .span-mobile-2 { grid-column: 1 / -1; }
     @media (min-width: 640px) {
@@ -767,10 +783,10 @@
         </div>
       </div>
 
-      <!-- General (3 columns in 1 row on desktop) -->
+      <!-- General (2 rows x 2 columns) -->
       <div class="card">
         <h2 class="card-title" id="setGeneralTitle" style="margin-bottom:12px;">一般設定</h2>
-        <div class="form-grid-3">
+        <div class="form-grid-2">
           <div class="form-field" style="margin-bottom:0;">
             <label id="setLangLabel">介面語言</label>
             <select id="setLangSelect" class="select" onchange="changeLang(this.value)">
@@ -779,16 +795,20 @@
             </select>
           </div>
           <div class="form-field" style="margin-bottom:0;">
-            <label id="setSportSlotsLabel">每日運動欄數量</label>
+            <label id="setStartDateLabel">開始紀錄日期</label>
+            <input type="date" id="setStartDate" class="input" onchange="updateStartDate(this.value)" />
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label id="setResetTimeLabel">每日重置時間</label>
+            <input type="time" id="setResetTime" class="input" onchange="updateResetTime(this.value)" />
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label id="setSportSlotsLabel">運動次數上限</label>
             <select id="setSportSlots" class="select" onchange="updateSportSlots(this.value)">
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
             </select>
-          </div>
-          <div class="form-field span-mobile-2" style="margin-bottom:0;">
-            <label id="setStartDateLabel">開始紀錄日期</label>
-            <input type="date" id="setStartDate" class="input" onchange="updateStartDate(this.value)" />
           </div>
         </div>
       </div>
@@ -842,6 +862,7 @@
           <button class="btn btn-soft btn-sm" id="addAnchorBtn" onclick="addAnchorDef()">＋ 新增追蹤</button>
         </div>
         <div class="small muted" id="setAnchorHint" style="margin-bottom:8px;">可從上方時間線一鍵加入或取消，並自由設定每個項目要追蹤嘅星期幾與每週目標。</div>
+        <div class="small muted" id="setAnchorMidnightNote" style="margin-bottom:8px;opacity:0.85;">「跨午夜」＝凌晨 00:00–05:59 的紀錄仍會計入當日（適合睡覺時間）。</div>
         <div id="tlQuickPickRow" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
         <div id="manageAnchorsList"></div>
       </div>
@@ -926,8 +947,9 @@
         setSub: '所有修改會自動儲存於本機',
         setGeneral: '一般設定',
         setLang: '介面語言',
-        setSportSlots: '每日運動欄數量',
+        setSportSlots: '運動次數上限',
         setStartDate: '開始紀錄日期',
+        setResetTime: '每日重置時間',
         setThreshold: '達標顏色標準（%）',
         lowMax: '未達標 < (%)',
         midMax: '接近達標 < (%)',
@@ -937,6 +959,8 @@
         setTimeline: '管理「上班日的一天」時間線',
         setAnchor: '自訂作息追蹤（打卡時間）',
         setAnchorHint: '可從上方時間線一鍵加入或取消，並自由設定每個項目要追蹤嘅星期幾與每週目標。',
+        setAnchorMidnightNote: '「跨午夜」＝凌晨 00:00–05:59 的紀錄仍會計入當日（適合睡覺時間）。',
+        afterMidnight: '跨午夜',
         setSync: 'Google Sheets 雲端同步',
         setSyncHint: '貼上 Apps Script Web App URL 與金鑰，之後改動資料會自動上傳；開返網頁會自動拉取。',
         setSyncUrl: 'Web App 網址（/exec 結尾）',
@@ -1020,8 +1044,9 @@
         setSub: 'Auto-saved locally on this device',
         setGeneral: 'General',
         setLang: 'Language',
-        setSportSlots: 'Daily Sport Slots',
+        setSportSlots: 'Workouts per day',
         setStartDate: 'Start Record Date',
+        setResetTime: 'Day Starts At',
         setThreshold: 'Progress Color Scale (%)',
         lowMax: 'Low < (%)',
         midMax: 'Mid < (%)',
@@ -1031,6 +1056,8 @@
         setTimeline: 'Manage Workday Timeline',
         setAnchor: 'Custom Anchor Tracking',
         setAnchorHint: 'Pick nodes from your timeline or add custom ones, and choose which weekdays & weekly targets apply.',
+        setAnchorMidnightNote: '"After midnight" keeps 00:00–05:59 logs under the same day (ideal for bedtime).',
+        afterMidnight: 'After midnight',
         setSync: 'Google Sheets Cloud Sync',
         setSyncHint: 'Paste your Apps Script Web App URL & Secret Key. Changes auto-upload and auto-pull on focus.',
         setSyncUrl: 'Web App URL (ends with /exec)',
@@ -1115,6 +1142,7 @@
         ],
         settings: {
           startDate: '2026-12-14',
+          resetTime: '04:00',
           sportSlots: 2,
           thresholds: { redMax: 40, yellowMax: 80 },
           anchorsDef: [
@@ -1195,6 +1223,7 @@
       }
       if (!s.settings.thresholds) s.settings.thresholds = { redMax: 40, yellowMax: 80 };
       if (!s.settings.startDate) s.settings.startDate = '2026-12-14';
+      if (!s.settings.resetTime) s.settings.resetTime = '04:00';
       return s;
     }
 
@@ -1297,15 +1326,26 @@
       const g = parseDateStr(dateStr).getDay();
       return g === 0 ? 7 : g;
     }
-    function fmtDur(min) {
-      const n = Math.round(Number(min) || 0);
+    function fmtDur(m) {
+      const n = Number(m) || 0;
+      if (n <= 0) return '0m';
       if (n >= 60) {
         const h = n / 60;
-        return (Number.isInteger(h) ? h : h.toFixed(1).replace(/\.0$/, '')) + 'h';
+        return (Number.isInteger(h) ? h : h.toFixed(1)) + 'h';
       }
       return n + 'm';
     }
-    function getTodayStr() { return toDateStr(new Date()); }
+    function getTodayStr() {
+      const now = new Date();
+      const rt = (state && state.settings && state.settings.resetTime) || '04:00';
+      const [rh, rm] = rt.split(':').map(Number);
+      const resetMin = (isNaN(rh) ? 4 : rh) * 60 + (isNaN(rm) ? 0 : rm);
+      const curMin = now.getHours() * 60 + now.getMinutes();
+      if (curMin < resetMin) {
+        now.setDate(now.getDate() - 1);
+      }
+      return toDateStr(now);
+    }
     function getNowHHMM() {
       const n = new Date();
       return `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
@@ -1415,6 +1455,7 @@
       document.getElementById('setLangLabel').textContent = tr.setLang;
       document.getElementById('setSportSlotsLabel').textContent = tr.setSportSlots;
       document.getElementById('setStartDateLabel').textContent = tr.setStartDate;
+      document.getElementById('setResetTimeLabel').textContent = tr.setResetTime;
       document.getElementById('setThresholdTitle').textContent = tr.setThreshold;
       document.getElementById('setFocusTitle').textContent = tr.setFocus;
       document.getElementById('addFocusBtn').textContent = tr.addCat;
@@ -1426,6 +1467,7 @@
       document.getElementById('addTlBtn').textContent = tr.addNode;
       document.getElementById('setAnchorTitle').textContent = tr.setAnchor;
       document.getElementById('setAnchorHint').textContent = tr.setAnchorHint;
+      document.getElementById('setAnchorMidnightNote').textContent = tr.setAnchorMidnightNote;
       document.getElementById('addAnchorBtn').textContent = tr.addAnchor;
       document.getElementById('setSyncTitle').textContent = tr.setSync;
       document.getElementById('setSyncHint').textContent = tr.setSyncHint;
@@ -1448,7 +1490,7 @@
         { id: 'monthly', label: tr.nav.monthly, icon: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/>' },
         { id: 'details', label: tr.nav.details, icon: '<path d="M4 6h16M4 12h16M4 18h10"/>' },
         { id: 'library', label: tr.nav.library, icon: '<path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14l-8-4-8 4V5z"/>' },
-        { id: 'settings', label: tr.nav.settings, icon: '<circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/>' }
+        { id: 'settings', label: tr.nav.settings, icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' }
       ];
       document.getElementById('desktopNav').innerHTML = items.map(it =>
         `<button class="nav-pill ${state.activePage === it.id ? 'active' : ''}" onclick="switchPage('${it.id}')">${it.label}</button>`
@@ -2153,6 +2195,7 @@
     function changeLang(l) { state.lang = l; saveState(); applyLang(); renderCurrentPage(); }
     function updateSportSlots(v) { state.settings.sportSlots = Number(v); saveState(); }
     function updateStartDate(v) { state.settings.startDate = v; saveState(); showToast(t().saved); }
+    function updateResetTime(v) { state.settings.resetTime = v || '04:00'; saveState(); showToast(t().saved); }
     function updateThreshold(k, v) { state.settings.thresholds[k] = Number(v); saveState(); }
 
     function renderSettings() {
@@ -2160,6 +2203,7 @@
       document.getElementById('setLangSelect').value = state.lang || 'zh';
       document.getElementById('setSportSlots').value = String(state.settings.sportSlots || 2);
       document.getElementById('setStartDate').value = state.settings.startDate || '2026-12-14';
+      document.getElementById('setResetTime').value = state.settings.resetTime || '04:00';
 
       const th = state.settings.thresholds || { redMax: 40, yellowMax: 80 };
       document.getElementById('thresholdForm').innerHTML = `
@@ -2238,7 +2282,7 @@
               </div>
               <label class="small muted" style="display:flex;align-items:center;gap:4px;">
                 <input type="checkbox" ${a.isSleep ? 'checked' : ''} onchange="state.settings.anchorsDef[${i}].isSleep=this.checked;saveState()" />
-                <span>00:00–06:00</span>
+                <span>${tr.afterMidnight}</span>
               </label>
             </div>
           </div>
