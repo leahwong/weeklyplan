@@ -2096,14 +2096,31 @@
     function saveSyncConfig() {
       syncConfig = { url: document.getElementById('syncUrlInput').value.trim(), key: document.getElementById('syncKeyInput').value.trim() };
       localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
-      pullFromCloud();
+      pullFromCloud(false);
     }
-    function pullFromCloud() {
+    function pullFromCloud(silent = false) {
       if (!syncConfig.url) return;
-      const u = syncConfig.url + (syncConfig.url.includes('?')?'&':'?') + 'key=' + encodeURIComponent(syncConfig.key||'');
-      fetch(u).then(r=>r.json()).then(d => {
-        if (d && d.days) { state = d; saveState(); switchPage(state.activePage); showToast(getLang()==='en'?'Synced':'已同步'); }
-      }).catch(() => showToast(getLang()==='en'?'Sync error':'同步失敗'));
+      const sep = syncConfig.url.includes('?') ? '&' : '?';
+      const u = `${syncConfig.url}${sep}key=${encodeURIComponent(syncConfig.key || '')}&_t=${Date.now()}`;
+      fetch(u, { cache: 'no-store' })
+        .then(r => r.json())
+        .then(d => {
+          if (d && d.error) {
+            if (!silent) showToast(getLang() === 'en' ? 'Sync Error: ' + d.error : '同步失敗：' + (d.error === 'Unauthorized' ? '金鑰唔啱' : d.error));
+            return;
+          }
+          if (d && d.days) {
+            state = d;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            switchPage(state.activePage || 'weekly');
+            if (!silent) showToast(getLang() === 'en' ? 'Synced!' : '已從雲端同步');
+          } else if (!silent) {
+            showToast(getLang() === 'en' ? 'Cloud is empty' : '雲端暫無資料');
+          }
+        })
+        .catch(() => {
+          if (!silent) showToast(getLang() === 'en' ? 'Sync error' : '連線失敗，請檢查網址');
+        });
     }
 
     function exportData() {
@@ -2121,6 +2138,12 @@
     }
 
     switchPage(state.activePage || 'weekly');
+    if (syncConfig.url) {
+      pullFromCloud(true);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') pullFromCloud(true);
+      });
+    }
   </script>
 </body>
 </html>
