@@ -656,6 +656,9 @@
           <button class="switcher-btn" onclick="shiftWeek(1)">›</button>
         </div>
       </div>
+      <div class="small muted" id="weeklyAutoCopyHint" style="margin:-6px 0 12px;line-height:1.5;">
+        新週會自動複製上週「重點」與「運動」排程。
+      </div>
 
       <!-- Timeline + Dynamic Anchor Tap Buttons -->
       <div class="card">
@@ -677,6 +680,9 @@
 
       <!-- 7-Day Grid -->
       <div class="card" style="padding: 12px 6px;">
+        <div class="small muted" id="weeklyGridHint" style="padding:0 6px 8px;text-align:center;">
+          拖曳可移動方塊；點擊「複製」可複製到其他日子。
+        </div>
         <div id="weeklyGrid"></div>
       </div>
 
@@ -950,6 +956,8 @@
         brand: '週計畫',
         nav: { weekly: '每週計畫', monthly: '月度總結', details: '每日明細', library: '分類項目', settings: '設定' },
         weeklySub: '把心放在此刻，認真對待眼前每一件小事 - 松浦彌太郎',
+        weeklyAutoCopyHint: '新週會自動複製上週「重點」與「運動」排程。',
+        weeklyGridHint: '拖曳可移動方塊；點擊「複製」可複製到其他日子。',
         timelineTitle: '上班日的一天',
         weeklyAnchorTitle: '本週作息',
         weeklyMinTitle: '重點投入',
@@ -1047,6 +1055,8 @@
         brand: 'Weekly Plan',
         nav: { weekly: 'Weekly Plan', monthly: 'Monthly Summary', details: 'Daily Details', library: 'Library', settings: 'Settings' },
         weeklySub: 'Be present and care for each small thing in front of you.',
+        weeklyAutoCopyHint: 'New weeks auto-copy last week\'s Focus & Sport schedule.',
+        weeklyGridHint: 'Drag to move a tile, or tap "Duplicate" to copy it to another day.',
         timelineTitle: 'A Workday Rhythm',
         weeklyAnchorTitle: 'Weekly Anchors',
         weeklyMinTitle: 'Focus Minutes',
@@ -1457,6 +1467,10 @@
       document.getElementById('brandTitle').textContent = tr.brand;
       document.getElementById('weeklyHeroTitle').textContent = tr.nav.weekly;
       document.getElementById('weeklyHeroSub').textContent = tr.weeklySub;
+      const wach = document.getElementById('weeklyAutoCopyHint');
+      if (wach) wach.textContent = tr.weeklyAutoCopyHint;
+      const wgh = document.getElementById('weeklyGridHint');
+      if (wgh) wgh.textContent = tr.weeklyGridHint;
       document.getElementById('timelineCardTitle').textContent = tr.timelineTitle;
       document.getElementById('weeklyAnchorTitle').textContent = tr.weeklyAnchorTitle;
       document.getElementById('weeklyMinTitle').textContent = tr.weeklyMinTitle;
@@ -1570,7 +1584,37 @@
     }
 
     // Page 1: Weekly
-    function shiftWeek(delta) { state.weekStart = addDays(state.weekStart, delta * 7); saveState(); renderWeekly(); }
+    function shiftWeek(delta) {
+      state.weekStart = addDays(state.weekStart, delta * 7);
+      if (delta > 0) autoCopyPrevWeekIfEmpty(state.weekStart);
+      saveState();
+      renderWeekly();
+    }
+
+    function autoCopyPrevWeekIfEmpty(weekStart) {
+      const weekDates = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
+      const hasAnySchedule = weekDates.some(ds => {
+        const d = state.days[ds];
+        return d && (d.focus || d.sport1 || d.sport2 || d.sport3);
+      });
+      if (hasAnySchedule) return;
+
+      let copied = false;
+      weekDates.forEach(ds => {
+        const prevDs = addDays(ds, -7);
+        const prev = state.days[prevDs];
+        if (!prev) return;
+        const cur = ensureDay(ds);
+        if (prev.focus) { cur.focus = { ...prev.focus, done: false }; copied = true; }
+        ['sport1', 'sport2', 'sport3'].forEach(sk => {
+          if (prev[sk]) { cur[sk] = { ...prev[sk], done: false }; copied = true; }
+        });
+        // Leave todo empty as requested
+      });
+      if (copied) {
+        showToast(state.lang === 'en' ? 'Auto-copied Focus & Sport from last week' : '已自動複製上週重點與運動排程');
+      }
+    }
     function tapAnchor(id) {
       const aDef = state.settings.anchorsDef.find(a => a.id === id);
       if (!aDef) return;
