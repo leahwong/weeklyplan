@@ -1985,27 +1985,6 @@
         ${renderMoveCopyBar(dateStr, 'todo')}
       `);
     }
-    function saveSport(dateStr, sk, clearIt) {
-      const d = ensureDay(dateStr);
-      d[sk] = clearIt ? null : {
-        type: document.getElementById('smType').value,
-        duration: Number(document.getElementById('smDur').value) || 30,
-        done: d[sk] ? d[sk].done : false
-      };
-      saveState(); closeModal(); renderWeekly();
-    }
-
-    function openTodoModal(dateStr) {
-      const td = ensureDay(dateStr).todo || { text: '', done: false };
-      openModal(`${t().todoRow} · ${shortMD(dateStr)}`, `
-        <div class="form-field"><input type="text" id="tmText" class="input" value="${td.text || ''}" /></div>
-        ${renderMoveCopyBar(dateStr, 'todo')}
-        <div class="modal-actions">
-          <button class="btn btn-danger" onclick="saveTodo('${dateStr}',true)">${t().clear}</button>
-          <button class="btn btn-primary" onclick="saveTodo('${dateStr}',false)">${t().save}</button>
-        </div>
-      `);
-    }
     function saveTodo(dateStr, clearIt) {
       const d = ensureDay(dateStr);
       const txt = document.getElementById('tmText').value.trim();
