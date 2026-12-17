@@ -255,8 +255,16 @@
       text-align: center; border: none; cursor: pointer;
       transition: transform 0.1s, opacity 0.15s;
     }
+    .plan-cell[draggable="true"] { cursor: grab; }
+    .plan-cell[draggable="true"]:active { cursor: grabbing; }
     .plan-cell:active { transform: scale(0.97); }
     .plan-cell.is-done { opacity: 0.78; }
+    .plan-cell.is-dragging { opacity: 0.45; }
+    .plan-cell.drag-over {
+      outline: 2px dashed var(--active);
+      outline-offset: -2px;
+      background: #EFECE5 !important;
+    }
     .plan-cell.empty {
       background: transparent; border: 1.5px dashed #E2DCD2; color: var(--rest); padding-top: 6px;
     }
@@ -561,6 +569,29 @@
     .btn-soft { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: var(--miss-bg); color: var(--miss); border: 1px solid #DFBDBC; }
     .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 999px; }
+
+    /* Collapsible Duplicate Picker */
+    .move-copy-box {
+      margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+    }
+    .move-copy-picker {
+      display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+    }
+    .move-copy-picker.open {
+      display: block;
+    }
+    .move-copy-label {
+      font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 6px;
+    }
+    .move-copy-days {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    }
+    .move-copy-btn {
+      padding: 7px 2px; border-radius: 8px; font-size: 11px; font-weight: 700;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    }
+    .move-copy-btn:active { background: var(--active); color: #FCFAF6; }
+    .move-copy-btn.is-current { opacity: 0.35; pointer-events: none; }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
@@ -1638,13 +1669,14 @@
       gHtml += `<div class="grid-8" style="margin-bottom:6px;"><div class="grid-row-label">${tr.focusRow}</div>`;
       weekDates.forEach(ds => {
         const f = ensureDay(ds).focus;
+        const dropAttrs = `ondragover="onTileDragOver(event)" ondragleave="onTileDragLeave(event)" ondrop="onTileDrop(event,'${ds}','focus')"`;
         if (!f) {
-          gHtml += `<div class="plan-cell empty" onclick="openFocusModal('${ds}')">+</div>`;
+          gHtml += `<div class="plan-cell empty" ${dropAttrs} onclick="openFocusModal('${ds}')">+</div>`;
         } else {
           const dom = state.focusDomainsDef.find(x => x.key === f.domainKey) || state.focusDomainsDef[0];
           const mins = f.done && f.actual ? f.actual : f.expected;
           gHtml += `
-            <div class="plan-cell ${f.done ? 'is-done' : ''}" style="background:${hexToSoftBg(dom.color)};color:${dom.color}" onclick="openFocusModal('${ds}')">
+            <div class="plan-cell ${f.done ? 'is-done' : ''}" draggable="true" ondragstart="onTileDragStart(event,'${ds}','focus')" ondragend="onTileDragEnd(event)" ${dropAttrs} style="background:${hexToSoftBg(dom.color)};color:${dom.color}" onclick="openFocusModal('${ds}')">
               <button class="cell-check ${f.done ? 'done' : ''}" onclick="toggleCellDone('${ds}','focus',event)">✓</button>
               <span class="plan-cell-title">${f.title || dom.name}</span>
               <span class="plan-cell-sub">${fmtDur(mins)}</span>
@@ -1660,11 +1692,12 @@
         gHtml += `<div class="grid-8" style="margin-bottom:6px;"><div class="grid-row-label">${tr.sport}${slots > 1 ? s : ''}</div>`;
         weekDates.forEach(ds => {
           const sp = ensureDay(ds)[sk];
+          const dropAttrs = `ondragover="onTileDragOver(event)" ondragleave="onTileDragLeave(event)" ondrop="onTileDrop(event,'${ds}','${sk}')"`;
           if (!sp) {
-            gHtml += `<div class="plan-cell empty" onclick="openSportModal('${ds}','${sk}')">+</div>`;
+            gHtml += `<div class="plan-cell empty" ${dropAttrs} onclick="openSportModal('${ds}','${sk}')">+</div>`;
           } else {
             gHtml += `
-              <div class="plan-cell ${sp.done ? 'is-done' : ''}" style="background:var(--sport-bg);color:var(--sport)" onclick="openSportModal('${ds}','${sk}')">
+              <div class="plan-cell ${sp.done ? 'is-done' : ''}" draggable="true" ondragstart="onTileDragStart(event,'${ds}','${sk}')" ondragend="onTileDragEnd(event)" ${dropAttrs} style="background:var(--sport-bg);color:var(--sport)" onclick="openSportModal('${ds}','${sk}')">
                 <button class="cell-check ${sp.done ? 'done' : ''}" onclick="toggleCellDone('${ds}','${sk}',event)">✓</button>
                 <span class="plan-cell-title">${sp.type}</span>
                 <span class="plan-cell-sub">${fmtDur(sp.duration)}</span>
@@ -1678,11 +1711,12 @@
       gHtml += `<div class="grid-8" style="margin-bottom:10px;"><div class="grid-row-label">${tr.todoRow}</div>`;
       weekDates.forEach(ds => {
         const td = ensureDay(ds).todo;
+        const dropAttrs = `ondragover="onTileDragOver(event)" ondragleave="onTileDragLeave(event)" ondrop="onTileDrop(event,'${ds}','todo')"`;
         if (!td || !td.text) {
-          gHtml += `<div class="plan-cell empty" onclick="openTodoModal('${ds}')">+</div>`;
+          gHtml += `<div class="plan-cell empty" ${dropAttrs} onclick="openTodoModal('${ds}')">+</div>`;
         } else {
           gHtml += `
-            <div class="plan-cell ${td.done ? 'is-done' : ''}" style="background:var(--todo-bg);color:var(--text)" onclick="openTodoModal('${ds}')">
+            <div class="plan-cell ${td.done ? 'is-done' : ''}" draggable="true" ondragstart="onTileDragStart(event,'${ds}','todo')" ondragend="onTileDragEnd(event)" ${dropAttrs} style="background:var(--todo-bg);color:var(--text)" onclick="openTodoModal('${ds}')">
               <button class="cell-check ${td.done ? 'done' : ''}" onclick="toggleCellDone('${ds}','todo',event)">✓</button>
               <span class="plan-cell-title">${td.text}</span>
             </div>
@@ -1757,6 +1791,83 @@
     }
     function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
 
+    // Drag & Drop + Collapsible Duplicate Picker for Weekly Timetable
+    let dragPayload = null;
+    function onTileDragStart(e, dateStr, field) {
+      dragPayload = { fromDate: dateStr, field };
+      e.dataTransfer.effectAllowed = 'copyMove';
+      e.dataTransfer.setData('text/plain', JSON.stringify(dragPayload));
+      const el = e.currentTarget;
+      setTimeout(() => el.classList.add('is-dragging'), 0);
+    }
+    function onTileDragEnd(e) {
+      e.currentTarget.classList.remove('is-dragging');
+      document.querySelectorAll('.drag-over').forEach(x => x.classList.remove('drag-over'));
+      dragPayload = null;
+    }
+    function onTileDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drag-over');
+    }
+    function onTileDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+    function onTileDrop(e, targetDate, targetField) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      let payload = dragPayload;
+      if (!payload) {
+        try { payload = JSON.parse(e.dataTransfer.getData('text/plain')); } catch (err) {}
+      }
+      if (!payload) return;
+      const { fromDate, field } = payload;
+      dragPayload = null;
+      if (fromDate === targetDate && field === targetField) return;
+      const isFocus = field === 'focus' && targetField === 'focus';
+      const isTodo = field === 'todo' && targetField === 'todo';
+      const isSport = field.startsWith('sport') && targetField.startsWith('sport');
+      if (!isFocus && !isTodo && !isSport) return;
+
+      const isCopy = e.altKey || e.metaKey || e.ctrlKey;
+      moveOrCopyTile(fromDate, field, targetDate, targetField, isCopy);
+    }
+    function moveOrCopyTile(fromDate, fromField, toDate, toField, isCopy) {
+      const src = ensureDay(fromDate)[fromField];
+      if (!src) return;
+      ensureDay(toDate)[toField] = { ...src, done: false };
+      if (!isCopy) ensureDay(fromDate)[fromField] = null;
+      saveState();
+      renderWeekly();
+      const verb = state.lang === 'en' ? (isCopy ? 'Copied to' : 'Moved to') : (isCopy ? '已複製到' : '已移到');
+      showToast(`${verb} ${shortMD(toDate)}`);
+    }
+    function toggleDupPicker() {
+      const el = document.getElementById('dupPicker');
+      if (el) el.classList.toggle('open');
+    }
+    function renderMoveCopyBar(dateStr, field) {
+      const hasItem = !!ensureDay(dateStr)[field];
+      if (!hasItem) return '';
+      const tr = t();
+      const weekDates = Array.from({ length: 7 }, (_, i) => addDays(state.weekStart, i));
+      const hintLbl = state.lang === 'en' ? 'Choose a weekday to duplicate to:' : '選擇要複製去的星期：';
+      const btns = weekDates.map((ds, i) => `
+        <button type="button" class="move-copy-btn ${ds === dateStr ? 'is-current' : ''}" onclick="moveOrCopyTile('${dateStr}','${field}','${ds}','${field}',true);closeModal();">${tr.weekdays[i]}</button>
+      `).join('');
+      return `
+        <div class="move-copy-picker" id="dupPicker">
+          <div class="move-copy-label">${hintLbl}</div>
+          <div class="move-copy-days">${btns}</div>
+        </div>
+      `;
+    }
+
+    function renderDupBtn(dateStr, field) {
+      if (!ensureDay(dateStr)[field]) return '';
+      const lbl = state.lang === 'en' ? 'Duplicate' : '複製';
+      return `<button type="button" class="btn btn-soft" onclick="toggleDupPicker()">${lbl}</button>`;
+    }
+
     function openFocusModal(dateStr) {
       const f = ensureDay(dateStr).focus || { domainKey: state.focusDomainsDef[0].key, title: '', expected: 20, actual: 20, done: false };
       const domOpts = state.focusDomainsDef.map(d => `<option value="${d.key}" ${f.domainKey === d.key ? 'selected' : ''}>${d.name}</option>`).join('');
@@ -1779,8 +1890,12 @@
         </div>
         <div class="modal-actions">
           <button class="btn btn-danger" onclick="saveFocus('${dateStr}',true)">${t().clear}</button>
-          <button class="btn btn-primary" onclick="saveFocus('${dateStr}',false)">${t().save}</button>
+          <div style="display:flex;gap:8px;">
+            ${renderDupBtn(dateStr, 'focus')}
+            <button class="btn btn-primary" onclick="saveFocus('${dateStr}',false)">${t().save}</button>
+          </div>
         </div>
+        ${renderMoveCopyBar(dateStr, 'focus')}
       `);
       refreshFocusLibSelect(f.title);
     }
@@ -1838,8 +1953,12 @@
         </div>
         <div class="modal-actions">
           <button class="btn btn-danger" onclick="saveSport('${dateStr}','${sk}',true)">${t().clear}</button>
-          <button class="btn btn-primary" onclick="saveSport('${dateStr}','${sk}',false)">${t().save}</button>
+          <div style="display:flex;gap:8px;">
+            ${renderDupBtn(dateStr, sk)}
+            <button class="btn btn-primary" onclick="saveSport('${dateStr}','${sk}',false)">${t().save}</button>
+          </div>
         </div>
+        ${renderMoveCopyBar(dateStr, sk)}
       `);
     }
     function saveSport(dateStr, sk, clearIt) {
@@ -1856,6 +1975,31 @@
       const td = ensureDay(dateStr).todo || { text: '', done: false };
       openModal(`${t().todoRow} · ${shortMD(dateStr)}`, `
         <div class="form-field"><input type="text" id="tmText" class="input" value="${td.text || ''}" /></div>
+        <div class="modal-actions">
+          <button class="btn btn-danger" onclick="saveTodo('${dateStr}',true)">${t().clear}</button>
+          <div style="display:flex;gap:8px;">
+            ${renderDupBtn(dateStr, 'todo')}
+            <button class="btn btn-primary" onclick="saveTodo('${dateStr}',false)">${t().save}</button>
+          </div>
+        </div>
+        ${renderMoveCopyBar(dateStr, 'todo')}
+      `);
+    }
+    function saveSport(dateStr, sk, clearIt) {
+      const d = ensureDay(dateStr);
+      d[sk] = clearIt ? null : {
+        type: document.getElementById('smType').value,
+        duration: Number(document.getElementById('smDur').value) || 30,
+        done: d[sk] ? d[sk].done : false
+      };
+      saveState(); closeModal(); renderWeekly();
+    }
+
+    function openTodoModal(dateStr) {
+      const td = ensureDay(dateStr).todo || { text: '', done: false };
+      openModal(`${t().todoRow} · ${shortMD(dateStr)}`, `
+        <div class="form-field"><input type="text" id="tmText" class="input" value="${td.text || ''}" /></div>
+        ${renderMoveCopyBar(dateStr, 'todo')}
         <div class="modal-actions">
           <button class="btn btn-danger" onclick="saveTodo('${dateStr}',true)">${t().clear}</button>
           <button class="btn btn-primary" onclick="saveTodo('${dateStr}',false)">${t().save}</button>
