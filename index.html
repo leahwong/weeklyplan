@@ -1561,7 +1561,10 @@
       const activeDays = anchorDef.activeDays || [1, 2, 3, 4, 5, 6, 7];
       const isTrackedDay = activeDays.includes(wd) && !(isOff && activeDays.length < 7);
       const val = day && day.anchors ? day.anchors[anchorDef.id] : '';
-      if (!isTrackedDay) return { state: 'rest', val: '', label: t().offMark };
+
+      if (!isTrackedDay) {
+        return { state: 'rest', val: val || '', label: val || t().offMark };
+      }
       if (!val) return { state: 'empty', val: '', label: '—' };
       const aM = hhmmToMin(val, anchorDef.isSleep);
       const tM = hhmmToMin(anchorDef.targetTime, anchorDef.isSleep);
